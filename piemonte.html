@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Piemonte — La Morra & the Langhe · May 25–29, 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --bg: #faf7f2;
+  --paper: #ffffff;
+  --ink: #1c1917;
+  --ink-soft: #57534e;
+  --border: #e7e5e4;
+  --accent: #8e1a3a;
+  --warn-bg: #fef3c7;
+  --warn-ink: #78350f;
+  --crit-bg: #fee2e2;
+  --crit-ink: #991b1b;
+  --high-bg: #ffedd5;
+  --high-ink: #9a3412;
+  --med-bg: #fef9c3;
+  --med-ink: #854d0e;
+  --low-bg: #f5f5f4;
+  --low-ink: #44403c;
+  --ok-bg: #dcfce7;
+  --ok-ink: #166534;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 16px;
+}
+a { color: var(--accent); }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 24px; }
+header.page-head {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+}
+header.page-head h1 {
+  font-family: Georgia, "New York", serif;
+  font-weight: 600;
+  margin: 0 0 8px;
+  font-size: 2.4rem;
+  letter-spacing: -0.01em;
+}
+header.page-head .sub {
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+header.page-head .lodging {
+  margin-top: 12px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .toc { position: static !important; }
+}
+
+/* TOC */
+.toc {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 0.92rem;
+}
+.toc h2 { margin: 0 0 12px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+.toc-cat { margin-bottom: 10px; }
+.toc-cat summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 6px 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-left: 3px solid var(--cat-color);
+  padding-left: 8px;
+}
+.toc-cat summary::-webkit-details-marker { display: none; }
+.toc-cat .icon { font-size: 1rem; }
+.toc-cat .count { margin-left: auto; color: var(--ink-soft); font-weight: 400; font-size: 0.82rem; }
+.toc-cat ul { list-style: none; padding: 4px 0 8px 12px; margin: 0; }
+.toc-cat li { padding: 3px 0; display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.toc-cat li a { color: var(--ink); text-decoration: none; flex: 1; }
+.toc-cat li a:hover { color: var(--accent); text-decoration: underline; }
+.dist-tag {
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.dist-walk { background: #d1fae5; color: #065f46; }
+.dist-short { background: #fef9c3; color: #854d0e; }
+.dist-day { background: #ddd6fe; color: #4c1d95; }
+.dist-unknown { background: var(--low-bg); color: var(--low-ink); }
+
+/* Map */
+#map {
+  width: 100%;
+  height: 520px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+.map-legend {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+}
+.map-legend .leg-item {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.85rem;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+/* Urgent banners */
+.urgent-section {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+.urgent-section h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.urgent-row {
+  display: flex; gap: 12px;
+  padding: 10px 12px; border-radius: 8px;
+  margin-bottom: 6px;
+  align-items: flex-start;
+}
+.urgent-row.urg-critical { background: var(--crit-bg); color: var(--crit-ink); }
+.urgent-row.urg-high { background: var(--high-bg); color: var(--high-ink); }
+.urgent-row.urg-medium { background: var(--med-bg); color: var(--med-ink); }
+.urgent-row.urg-low { background: var(--low-bg); color: var(--low-ink); }
+.urgent-pill {
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  background: rgba(255,255,255,0.55);
+  border-radius: 4px;
+  flex: 0 0 auto;
+  text-transform: uppercase;
+}
+.urgent-body { flex: 1; }
+.urgent-name { font-weight: 600; margin-right: 8px; color: inherit; }
+.urgent-note { font-size: 0.92rem; }
+
+/* Scout notes (Liguria) */
+.scout-notes {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+}
+.scout-notes h2 { margin: 0 0 10px; font-size: 1.05rem; }
+.scout-notes ul { margin: 0; padding-left: 20px; }
+.scout-notes li { margin-bottom: 8px; }
+
+/* Category sections */
+.cat-section { margin-top: 32px; }
+.cat-heading {
+  font-family: Georgia, "New York", serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 2px solid var(--cat-color);
+  padding-bottom: 6px;
+  margin-bottom: 16px;
+}
+.cat-heading .icon { font-size: 1.3rem; }
+.cat-count {
+  font-size: 0.78rem; font-weight: 400;
+  color: var(--ink-soft);
+  margin-left: auto;
+}
+
+/* Entry cards */
+.entry {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--cat-color);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  scroll-margin-top: 16px;
+}
+.entry.skip { opacity: 0.6; }
+.skip-banner {
+  background: var(--low-bg);
+  color: var(--low-ink);
+  font-size: 0.82rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.entry-head {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  margin-bottom: 8px;
+}
+.cat-chip, .sub-chip, .dist-chip, .drive-chip, .booking-chip {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.cat-chip { background: var(--cat-color); color: white; font-weight: 500; }
+.sub-chip { background: var(--low-bg); color: var(--low-ink); font-style: italic; }
+.dist-chip.dist-walk { background: #d1fae5; color: #065f46; }
+.dist-chip.dist-short { background: #fef9c3; color: #854d0e; }
+.dist-chip.dist-day { background: #ddd6fe; color: #4c1d95; }
+.dist-chip.dist-unknown { background: var(--low-bg); color: var(--low-ink); }
+.drive-chip { background: #e0f2fe; color: #075985; }
+.booking-chip.booking-required { background: var(--high-bg); color: var(--high-ink); font-weight: 500; }
+.booking-chip.walk-in { background: var(--ok-bg); color: var(--ok-ink); }
+.entry-name {
+  margin: 6px 0 8px;
+  font-family: Georgia, "New York", serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.blurb { margin: 0 0 10px; }
+.why { margin: 0 0 12px; color: var(--ink-soft); font-size: 0.95rem; }
+.why strong { color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px;
+  margin: 10px 0;
+  font-size: 0.9rem;
+}
+.meta-grid div { border-top: 1px solid var(--border); padding-top: 5px; }
+.meta-grid dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); margin: 0; }
+.meta-grid dd { margin: 0; font-weight: 500; }
+.booking-notes {
+  background: var(--low-bg);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.88rem;
+  margin: 10px 0;
+}
+.booking-notes.urgent { background: var(--crit-bg); color: var(--crit-ink); }
+.urgent-notes {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.88rem;
+  margin: 10px 0;
+}
+.seasonal-notes {
+  background: #f0f9ff;
+  color: #075985;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  margin: 10px 0;
+}
+.bar-recs {
+  background: var(--low-bg);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-size: 0.92rem;
+}
+.bar-recs summary { cursor: pointer; font-weight: 500; }
+.bar-recs ul { margin: 8px 0 0; padding-left: 20px; }
+.bar-recs li { margin-bottom: 4px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn {
+  text-decoration: none;
+  font-size: 0.88rem;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+  display: inline-block;
+}
+.btn-book { background: var(--cat-color); color: white; }
+.btn-book-backup { background: #94a3b8; color: white; }
+.btn-link { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+
+/* Itinerary suggestion (Milan) */
+.itinerary {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-top: 32px;
+}
+.itinerary h2 {
+  font-family: Georgia, serif;
+  margin: 0 0 12px;
+  font-size: 1.4rem;
+}
+.itinerary .day { margin-bottom: 14px; }
+.itinerary .day-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+/* Info window */
+.gm-style-iw .iw-name { font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; }
+.gm-style-iw .iw-cat { font-size: 0.78rem; color: #57534e; margin-bottom: 6px; }
+.gm-style-iw .iw-blurb { font-size: 0.88rem; line-height: 1.4; margin-bottom: 8px; max-width: 320px; }
+.gm-style-iw .iw-link { font-size: 0.85rem; color: var(--accent); text-decoration: none; font-weight: 500; }
+.gm-style-iw .iw-link:hover { text-decoration: underline; }
+
+/* Print */
+@media print {
+  .toc { position: static; max-height: none; }
+  #map { height: 380px; page-break-inside: avoid; }
+  .entry { page-break-inside: avoid; box-shadow: none; }
+  .layout { grid-template-columns: 220px 1fr; }
+  body { font-size: 11pt; background: white; }
+  .actions { display: none; }
+  a { color: var(--ink); text-decoration: none; }
+  a[href]:after { content: " (" attr(href) ")"; font-size: 9pt; color: #888; word-break: break-all; }
+  .bar-recs { display: block; }
+  .bar-recs summary { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page-head">
+    <h1>Piemonte — La Morra &amp; the Langhe</h1>
+    <p class="sub">May 25–29, 2026 · 23 entries across wine, food, vermouth, aperitivo, and golf</p>
+    <p class="lodging">🏠 Lodging: Borgata Roggeri, 47, La Morra 12064</p>
+  </header>
+
+  <section class="urgent-section">
+        <h2>Booking priority — act on these first</h2>
+        <div class="urgent-row urg-critical">
+    <div class="urgent-pill">CRITICAL</div>
+    <div class="urgent-body">
+      <a class="urgent-name" href="#restaurant-da-gemma">Da Gemma</a>
+      <span class="urgent-note">Typically booked 6 months out. May 2026 slots may already be full. Contact immediately by phone — search &#39;Da Gemma Roddino&#39; for current number.</span>
+    </div>
+  </div><div class="urgent-row urg-high">
+    <div class="urgent-pill">HIGH</div>
+    <div class="urgent-body">
+      <a class="urgent-name" href="#wine_tasting-elio-altare">Elio Altare</a>
+      <span class="urgent-note">Mon–Fri only. Email elioaltare@elioaltare.com or call +39 0173 50835 now. 4–6 weeks preferred lead time.</span>
+    </div>
+  </div><div class="urgent-row urg-high">
+    <div class="urgent-pill">HIGH</div>
+    <div class="urgent-body">
+      <a class="urgent-name" href="#wine_tasting-gaja">Gaja</a>
+      <span class="urgent-note">Very limited visitor slots. Contact +39 0173 635158 immediately if desired. Stretch option.</span>
+    </div>
+  </div><div class="urgent-row urg-high">
+    <div class="urgent-pill">HIGH</div>
+    <div class="urgent-body">
+      <a class="urgent-name" href="#wine_tasting-cantina-contratto">Cantina Contratto</a>
+      <span class="urgent-note">Jan–Sept by prior arrangement only. Call +39 0141/82.33.49 to confirm May dates.</span>
+    </div>
+  </div><div class="urgent-row urg-medium">
+    <div class="urgent-pill">MEDIUM</div>
+    <div class="urgent-body">
+      <a class="urgent-name" href="#restaurant-casa-martini">Casa Martini</a>
+      <span class="urgent-note">Online booking only; Sat–Sun only. Book at martini.com/casa-martini/ for the weekend that fits the Turin day.</span>
+    </div>
+  </div><div class="urgent-row urg-low">
+    <div class="urgent-pill">LOW</div>
+    <div class="urgent-body">
+      <a class="urgent-name" href="#golf-barolo-golf-club">Barolo Golf Club</a>
+      <span class="urgent-note">Book 1–2 weeks out. Midweek preferred. Call +39 3289836767 or visit golfbarolo.it.</span>
+    </div>
+  </div>
+      </section>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Table of contents"><h2>On this page</h2><details open class="toc-cat" style="--cat-color: #8e1a3a;"><summary><span class="icon">🍷</span> Wine tastings <span class="count">7</span></summary><ul><li><a href="#wine_tasting-marcarini">Marcarini</a> <span class="dist-tag dist-walk">Walkable</span></li><li><a href="#wine_tasting-cantina-ratti-renato-ratti">Cantina Ratti (Renato Ratti)</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#wine_tasting-elio-altare">Elio Altare</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#wine_tasting-enoteca-regionale-del-barolo">Enoteca Regionale del Barolo</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#wine_tasting-gaja">Gaja</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#wine_tasting-produttori-del-barbaresco">Produttori del Barbaresco</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#wine_tasting-cantina-contratto">Cantina Contratto</a> <span class="dist-tag dist-day">Day trip</span></li></ul></details><details open class="toc-cat" style="--cat-color: #a05a2c;"><summary><span class="icon">🥃</span> Vermouth tours <span class="count">3</span></summary><ul><li><a href="#vermouth_tour-cantina-contratto">Cantina Contratto</a> <span class="dist-tag dist-day">Day trip</span></li><li><a href="#vermouth_tour-casa-martini-martini-rossi">Casa Martini (Martini &amp; Rossi)</a> <span class="dist-tag dist-day">Day trip</span></li><li><a href="#vermouth_tour-giulio-cocchi">Giulio Cocchi</a> <span class="dist-tag dist-day">Day trip</span></li></ul></details><details open class="toc-cat" style="--cat-color: #c14d2c;"><summary><span class="icon">🍸</span> Aperitivo bars <span class="count">4</span></summary><ul><li><a href="#aperitivo_bar-affini">Affini</a> <span class="dist-tag dist-day">Day trip</span></li><li><a href="#aperitivo_bar-baratti-milano">Baratti &amp; Milano</a> <span class="dist-tag dist-day">Day trip</span></li><li><a href="#aperitivo_bar-caffe-mulassano">Caffè Mulassano</a> <span class="dist-tag dist-day">Day trip</span></li><li><a href="#aperitivo_bar-caffe-torino">Caffè Torino</a> <span class="dist-tag dist-day">Day trip</span></li></ul></details><details open class="toc-cat" style="--cat-color: #2d6a4f;"><summary><span class="icon">🍴</span> Restaurants <span class="count">7</span></summary><ul><li><a href="#restaurant-osteria-more-e-macine">Osteria More e Macine</a> <span class="dist-tag dist-walk">Walkable</span></li><li><a href="#restaurant-belsit-in-langa">Belsit in Langa</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#restaurant-da-gemma">Da Gemma</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#restaurant-l-osteria-del-vignaiolo">L&#39;Osteria del Vignaiolo</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#restaurant-nesto">Nesto</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#restaurant-osteria-veglio">Osteria Veglio</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#restaurant-trattoria-antica-torre">Trattoria Antica Torre</a> <span class="dist-tag dist-short">Short drive</span></li></ul></details><details open class="toc-cat" style="--cat-color: #3d7a3d;"><summary><span class="icon">⛳</span> Golf <span class="count">2</span></summary><ul><li><a href="#golf-barolo-golf-club">Barolo Golf Club</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#golf-golf-club-cherasco">Golf Club Cherasco</a> <span class="dist-tag dist-short">Short drive</span></li></ul></details></nav>
+    <main>
+      <div class="map-legend">
+    <span class="leg-item"><span style="font-size:1.05em">🏠</span> Lodging</span>
+    <span class="leg-item" style="border-color: #8e1a3a"><span style="font-size:1.05em">🍷</span> Wine tastings</span><span class="leg-item" style="border-color: #a05a2c"><span style="font-size:1.05em">🥃</span> Vermouth tours</span><span class="leg-item" style="border-color: #c14d2c"><span style="font-size:1.05em">🍸</span> Aperitivo bars</span><span class="leg-item" style="border-color: #2d6a4f"><span style="font-size:1.05em">🍴</span> Restaurants</span><span class="leg-item" style="border-color: #3d7a3d"><span style="font-size:1.05em">⛳</span> Golf</span>
+  </div>
+      <div id="map"></div>
+      <section id="cat-wine_tasting" class="cat-section" style="--cat-color: #8e1a3a;">
+    <h2 class="cat-heading"><span class="icon">🍷</span> Wine tastings <span class="cat-count">7</span></h2><article id="wine_tasting-marcarini" class="entry " style="--cat-color: #8e1a3a;" data-lat="44.6380561" data-lng="7.935101599999999" data-category="wine_tasting" data-name="Marcarini">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍷</span> Wine tastings</div>
+      
+      <div class="dist-chip dist-walk">Walkable</div>
+      <div class="drive-chip">9 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Marcarini</h3>
+    <p class="blurb">One of La Morra&#39;s oldest estates, run from a wine shop in the village center since the 19th century — and the rare Langhe house that takes its Roero Arneis and Moscato d&#39;Asti as seriously as its single-vineyard Brunate and La Serra Barolos.</p>
+    <p class="why"><strong>Why:</strong> The only walk-in tasting inside La Morra village itself, which means it slots into a morning without a separate appointment. Marcarini&#39;s range across whites, sparkling, and Barolo single-vineyards is the actual argument for choosing it over a Barolo-only producer.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€20–35</dd></div>
+      <div><dt>Distance</dt><dd>Walkable (Via Umberto I, La Morra village center)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Walk-in for wine shop; cellar tours require appointment via marcarini.it</p>
+    <p class="seasonal-notes">No late-May issues noted.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://marcarini.it/en/" target="_blank" rel="noopener">Book →</a></div>
+  </article><article id="wine_tasting-cantina-ratti-renato-ratti" class="entry " style="--cat-color: #8e1a3a;" data-lat="44.6368399" data-lng="7.9541194" data-category="wine_tasting" data-name="Cantina Ratti (Renato Ratti)">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍷</span> Wine tastings</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">6 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Cantina Ratti (Renato Ratti)</h3>
+    <p class="blurb">Set in a Franciscan monastery at Annunziata, where Renato Ratti drew the first cru map of Barolo in 1976 — the Museum of Barolo reopened October 2025, and the five-wine tasting in the cellar below is the most coherent introduction to why Barolo is geography before it&#39;s a grape.</p>
+    <p class="why"><strong>Why:</strong> Ratti&#39;s cru map is the document every Langhe wine writer eventually cites, and the museum is the closest thing the appellation has to a primer. The reopening was October 2025, so the rooms are fresh; the five-wine guided tasting is the format most regional itineraries pivot around.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€40 (5-wine guided tasting)</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (Frazione Annunziata, 7 — ~3 min from La Morra)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Book at visit@ratti.com or ratti.com; walk-in wine shop open Mon–Thu 9:30am–5pm, Fri to 4pm, Sat–Sun 10am–5pm</p>
+    <p class="seasonal-notes">May is fine; harvest closure Sept–Oct. Museum reopened late 2025, should be fully operational.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.ratti.com/en/visits-and-tastings/" target="_blank" rel="noopener">Book →</a><a class="btn btn-link" href="https://www.ratti.com/en/" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="wine_tasting-elio-altare" class="entry " style="--cat-color: #8e1a3a;" data-lat="44.639858" data-lng="7.9488429" data-category="wine_tasting" data-name="Elio Altare">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍷</span> Wine tastings</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">9 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Elio Altare</h3>
+    <p class="blurb">Elio Altare went to Burgundy in 1976, came home, and chainsawed his father&#39;s old botti in half — the gesture that launched the modernist &#39;Barolo Boys&#39; revolution. His daughter Silvia now runs the estate, capping visits at ten so the room feels like a conversation with the family rather than a tour.</p>
+    <p class="why"><strong>Why:</strong> The chainsaw story is one of the founding anecdotes of modern Italian wine, and Altare&#39;s place among the most consequential Barolo producers of the last forty years is uncontested. TripAdvisor reviewers confirm three weeks is enough lead time, but four to six is wiser; the cap of ten people is what makes the visit worth making.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>Not published; comparable estates run €30–60</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (Frazione Annunziata, 51 — ~5 min)</dd></div>
+    </dl>
+    <p class="booking-notes urgent"><strong>Booking:</strong> Mon–Fri only; email elioaltare@elioaltare.com or call +39 0173 50835; 4–6 weeks preferred. BOOK NOW.</p>
+    <p class="seasonal-notes">Closed Sept–Oct for harvest. May availability is good.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.elioaltare.com/en/news/visits-to-the-winery/17" target="_blank" rel="noopener">Book →</a><a class="btn btn-link" href="https://www.elioaltare.com/en/" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="wine_tasting-enoteca-regionale-del-barolo" class="entry " style="--cat-color: #8e1a3a;" data-lat="44.6115568" data-lng="7.9441647" data-category="wine_tasting" data-name="Enoteca Regionale del Barolo">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍷</span> Wine tastings</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">12 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Enoteca Regionale del Barolo</h3>
+    <p class="blurb">The Falletti castle in Barolo village holds 120-plus labels under one roof and pours rotating horizontal flights of three Barolos every day — the single best place to triangulate the appellation across producers and crus before or after individual estate visits.</p>
+    <p class="why"><strong>Why:</strong> A self-guided horizontal of three Barolos in one sitting is what most Langhe guides eventually recommend as the orientation move. No appointment, open Thursday through Monday, and the most efficient way to taste across communes in a single afternoon.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€15–25 (per flight)</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (~15 min from La Morra — Barolo village)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Walk-in Thu–Mon 10am–6pm; closed Tue–Wed</p>
+    <p class="seasonal-notes">No May issues; extended hours begin Sept–Oct.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.enotecadelbarolo.it/?lang=en" target="_blank" rel="noopener">Book →</a></div>
+  </article><article id="wine_tasting-gaja" class="entry " style="--cat-color: #8e1a3a;" data-lat="44.7268848" data-lng="8.0803988" data-category="wine_tasting" data-name="Gaja">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍷</span> Wine tastings</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">22 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Gaja</h3>
+    <p class="blurb">Angelo Gaja, more than any other producer, is the reason the world takes Piemonte seriously as fine wine. Visits are tightly controlled with a steep charity-tasting fee, but no other cellar in the region carries the same weight if a slot can be secured.</p>
+    <p class="why"><strong>Why:</strong> Long trade-only, now opens its doors with a donation-based fee (previously $50–100+ to charity); slots are scarce and book months out. A stretch option for the trip — included because if it works, it&#39;s the story.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>Likely €100+ (goes to charity)</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (~35 min — Barbaresco)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Contact +39 0173 635158 or via gaja.com; book months in advance. Flagged as stretch option — very limited availability.</p>
+    <p class="seasonal-notes">Very limited availability. Book immediately if desired.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.gaja.com/" target="_blank" rel="noopener">Book →</a></div>
+  </article><article id="wine_tasting-produttori-del-barbaresco" class="entry " style="--cat-color: #8e1a3a;" data-lat="44.727192" data-lng="8.080786999999999" data-category="wine_tasting" data-name="Produttori del Barbaresco">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍷</span> Wine tastings</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">23 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Produttori del Barbaresco</h3>
+    <p class="blurb">Nineteen grower-members, nine single-vineyard crus, one cellar — the cooperative widely cited as the best in the world, with a walk-in wine shop directly under the Barbaresco tower and a cellar tour by appointment for the curious.</p>
+    <p class="why"><strong>Why:</strong> Decanter and Wine Spectator both treat Produttori as the benchmark for Barbaresco. The wine-shop tasting pairs naturally with lunch next door at Trattoria Antica Torre, which is the half-day I&#39;d build around — the cooperative&#39;s nine crus in the morning, egg-rich tajarin in the afternoon.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€10–25 (wine shop pour); cellar tour by arrangement</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (~35 min via SS231 — Barbaresco village)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Wine shop walk-in: Mon–Fri 9am–1pm/2pm–6pm, Sat–Sun 10am–6pm. Cellar tour: email produttori@produttoridelbarbaresco.com</p>
+    <p class="seasonal-notes">No May issues.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.produttoridelbarbaresco.com/en/contacts/" target="_blank" rel="noopener">Book →</a><a class="btn btn-link" href="https://www.produttoridelbarbaresco.com/en/" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="wine_tasting-cantina-contratto" class="entry " style="--cat-color: #8e1a3a;" data-lat="44.7217937" data-lng="8.2838516" data-category="wine_tasting" data-name="Cantina Contratto">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍷</span> Wine tastings</div>
+      
+      <div class="dist-chip dist-day">Day trip</div>
+      <div class="drive-chip">44 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Cantina Contratto</h3>
+    <p class="blurb">The &#39;wine cathedrals&#39; beneath Contratto — 5,000 square meters of tuff hand-carved 35 meters down, UNESCO-listed, dating to 1867 — followed by a four-wine Alta Langa DOCG tasting that covers Piemonte&#39;s traditional-method answer to Champagne.</p>
+    <p class="why"><strong>Why:</strong> The single best stop for Alta Langa sparkling in the region, and one of Italy&#39;s oldest sparkling-and-vermouth houses. Pairs cleanly with a Turin aperitivo bar later the same day, which is how I&#39;d run it; January–September is by prior arrangement only, so the call has to go in early.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€25–40</dd></div>
+      <div><dt>Distance</dt><dd>Day trip (~55 min — Canelli, toward Asti)</dd></div>
+    </dl>
+    <p class="booking-notes urgent"><strong>Booking:</strong> Jan–Sept by prior arrangement only; call +39 0141/82.33.49. BOOK NOW.</p>
+    <p class="seasonal-notes">May requires advance booking; can be combined with Turin aperitivo bars on same day.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.altalangadocg.com/en/cellars/contratto/" target="_blank" rel="noopener">Book →</a></div>
+  </article></section><section id="cat-vermouth_tour" class="cat-section" style="--cat-color: #a05a2c;">
+    <h2 class="cat-heading"><span class="icon">🥃</span> Vermouth tours <span class="cat-count">3</span></h2><article id="vermouth_tour-cantina-contratto" class="entry " style="--cat-color: #a05a2c;" data-lat="44.7217937" data-lng="8.2838516" data-category="vermouth_tour" data-name="Cantina Contratto">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🥃</span> Vermouth tours</div>
+      
+      <div class="dist-chip dist-day">Day trip</div>
+      <div class="drive-chip">44 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Cantina Contratto</h3>
+    <p class="blurb">The same UNESCO underground cathedrals — 5,000 square meters of tuff carved 35 meters down since 1867 — but framed here around vermouth heritage and a four-wine Alta Langa sparkling tasting, so one stop covers two trip themes.</p>
+    <p class="why"><strong>Why:</strong> One of Italy&#39;s oldest sparkling-and-vermouth houses; the single half-day that addresses both vermouth history and Alta Langa in one cellar. Combines naturally with Turin aperitivo bars later the same day.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€25–40</dd></div>
+      <div><dt>Distance</dt><dd>Day trip (~55 min from La Morra — Canelli, toward Asti)</dd></div>
+    </dl>
+    <p class="booking-notes urgent"><strong>Booking:</strong> Jan–Sept by prior arrangement; call +39 0141/82.33.49. BOOK NOW.</p>
+    <p class="seasonal-notes">Works well combined with Turin aperitivo bars on the same day.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.altalangadocg.com/en/cellars/contratto/" target="_blank" rel="noopener">Book →</a></div>
+  </article><article id="vermouth_tour-casa-martini-martini-rossi" class="entry " style="--cat-color: #a05a2c;" data-lat="44.96561" data-lng="7.841480000000001" data-category="vermouth_tour" data-name="Casa Martini (Martini &amp; Rossi)">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🥃</span> Vermouth tours</div>
+      
+      <div class="dist-chip dist-day">Day trip</div>
+      <div class="drive-chip">53 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Casa Martini (Martini &amp; Rossi)</h3>
+    <p class="blurb">Martini&#39;s own visitor center in Pessione runs the Discovery Tour through the Mondo Martini Gallery and production facility, ending with a guided tasting — the Cocktail Experience and Vermouth Class go deeper for anyone who wants to actually blend.</p>
+    <p class="why"><strong>Why:</strong> The most accessible and well-organized of the major vermouth houses near Turin, with English at 3pm and three experience tiers from history to hands-on. Weekend-only, online booking only, closed-toe shoes required for the production floor.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€20 (Discovery Tour); €39 (Cocktail Experience or Vermouth Class); €60 (Ultimate Experience — groups only)</dd></div>
+      <div><dt>Distance</dt><dd>Day trip (Pessione di Chieri — ~30 min from Turin, ~1.5 hrs from La Morra)</dd></div>
+    </dl>
+    <p class="booking-notes urgent"><strong>Booking:</strong> Online booking only at martini.com/casa-martini/; Sat–Sun only; English Discovery Tour at 3pm only. BOOK NOW.</p>
+    <p class="seasonal-notes">Weekend-only operation. Closed-toe shoes required for production facility access.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.martini.com/casa-martini/" target="_blank" rel="noopener">Book →</a></div>
+  </article><article id="vermouth_tour-giulio-cocchi" class="entry " style="--cat-color: #a05a2c;" data-lat="45.0844411" data-lng="8.0675759" data-category="vermouth_tour" data-name="Giulio Cocchi">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🥃</span> Vermouth tours</div>
+      
+      <div class="dist-chip dist-day">Day trip</div>
+      <div class="drive-chip">58 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Giulio Cocchi</h3>
+    <p class="blurb">Founded 1891 by a Florentine pastry chef who fell in love with Piemonte, Cocchi makes Americano, Vermouth di Torino, and Moscato d&#39;Asti under the Bava family — a smaller, more personal vermouth story than Martini, with a visitor center in Asti.</p>
+    <p class="why"><strong>Why:</strong> Alcademics documented the visit and praised its intimacy; Cocchi Americano is the gold standard for white vermouth in classic cocktails, and the Bava family is well known across the global bartender community. Smaller operation — confirm directly before showing up.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€15–20 (estimate)</dd></div>
+      <div><dt>Distance</dt><dd>Day trip (~45 min from La Morra — Asti)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Confirm visit availability at cocchi.it; smaller operation. May combine with Contratto in nearby Canelli.</p>
+    <p class="seasonal-notes">Confirm directly before visit.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.cocchi.it/en/" target="_blank" rel="noopener">Book →</a></div>
+  </article></section><section id="cat-aperitivo_bar" class="cat-section" style="--cat-color: #c14d2c;">
+    <h2 class="cat-heading"><span class="icon">🍸</span> Aperitivo bars <span class="cat-count">4</span></h2><article id="aperitivo_bar-affini" class="entry " style="--cat-color: #c14d2c;" data-lat="45.05856910000001" data-lng="7.679967" data-category="aperitivo_bar" data-name="Affini">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍸</span> Aperitivo bars</div>
+      
+      <div class="dist-chip dist-day">Day trip</div>
+      <div class="drive-chip">59 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Affini</h3>
+    <p class="blurb">The modern counterpoint to the historic cafes — deep vermouth knowledge, inventive cocktails, and serious small plates in San Salvario, the neighborhood where Turin actually drinks in the evening.</p>
+    <p class="why"><strong>Why:</strong> Tabiji.ai and Colline alle Montagne both call it best-in-class for modern aperitivo; described as a masterclass in mixology paired with creative small plates. Walk-in, but it gets crowded after work — pair with dinner in the same neighborhood.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€10–18 per drink</dd></div>
+      <div><dt>Distance</dt><dd>Day trip (San Salvario district, Turin)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Walk-in; can get crowded on evenings</p>
+    <p class="seasonal-notes">San Salvario is a good neighborhood to walk; pair with dinner in the area.</p>
+    
+    
+  </article><article id="aperitivo_bar-baratti-milano" class="entry " style="--cat-color: #c14d2c;" data-lat="45.0703108" data-lng="7.683881200000001" data-category="aperitivo_bar" data-name="Baratti &amp; Milano">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍸</span> Aperitivo bars</div>
+      
+      <div class="dist-chip dist-day">Day trip</div>
+      <div class="drive-chip">1h 3m drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Baratti &amp; Milano</h3>
+    <p class="blurb">Inside the Galleria Subalpina since 1858 — silk drapes, gilded walls, painted ceilings — Baratti &amp; Milano is the most theatrical of Turin&#39;s historic cafes and the mandatory stop for vermouth alongside chocolate-dipped Piemonte hazelnuts.</p>
+    <p class="why"><strong>Why:</strong> Italy Segreta and The Taste Edit both feature it; founded 1858; certified historic establishment that doubles as the city&#39;s most decorated pastry counter. Covered gallery, so weather is irrelevant.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€8–15 per drink</dd></div>
+      <div><dt>Distance</dt><dd>Day trip (Galleria Subalpina / Piazza Castello, Turin)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Walk-in for aperitivo; reservations for meals at +39 011 4407138</p>
+    <p class="seasonal-notes">Covered gallery; weather-independent.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.barattiemilano.it/caffe-baratti" target="_blank" rel="noopener">Book →</a><a class="btn btn-link" href="https://www.barattiemilano.it/" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="aperitivo_bar-caffe-mulassano" class="entry " style="--cat-color: #c14d2c;" data-lat="45.0688287" data-lng="7.682099300000001" data-category="aperitivo_bar" data-name="Caffè Mulassano">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍸</span> Aperitivo bars</div>
+      
+      <div class="dist-chip dist-day">Day trip</div>
+      <div class="drive-chip">1h 6m drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Caffè Mulassano</h3>
+    <p class="blurb">A tiny 1907 Art Nouveau jewel under the arcades of Piazza Castello, allegedly the birthplace of the tramezzino — the vermouth arrives alongside the house sandwiches in a room small enough that the crowd becomes part of the experience.</p>
+    <p class="why"><strong>Why:</strong> National Geographic and The Taste Edit both featured it; certified Italian Locali Storici status; vermouth specialist with the house tramezzini that anchor its origin story. Weekend afternoons can queue.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€6–12 per drink</dd></div>
+      <div><dt>Distance</dt><dd>Day trip (Piazza Castello, 15 — Turin)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Walk-in; small space, can queue on weekend afternoons</p>
+    <p class="seasonal-notes">Can be crowded on weekend afternoons.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.caffemulassano.com/" target="_blank" rel="noopener">Book →</a></div>
+  </article><article id="aperitivo_bar-caffe-torino" class="entry " style="--cat-color: #c14d2c;" data-lat="45.0675946" data-lng="7.681842599999999" data-category="aperitivo_bar" data-name="Caffè Torino">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍸</span> Aperitivo bars</div>
+      
+      <div class="dist-chip dist-day">Day trip</div>
+      <div class="drive-chip">1h 3m drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Caffè Torino</h3>
+    <p class="blurb">The grand anchor of Piazza San Carlo, with the famous brass bull underfoot whose horn you&#39;re meant to grind a heel into for luck — and a properly poured Vermouth di Torino that&#39;s the single best aperitivo experience in Turin.</p>
+    <p class="why"><strong>Why:</strong> National Geographic flagged it as Turin&#39;s top aperitivo destination; the room and the drink are equally serious, which is rarer than it should be. Walk-in only; outdoor seating on Piazza San Carlo opens up in late May.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€8–15 per drink</dd></div>
+      <div><dt>Distance</dt><dd>Day trip (Piazza San Carlo, Turin center)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Walk-in only</p>
+    <p class="seasonal-notes">Outdoor seating on Piazza San Carlo available in late May.</p>
+    
+    
+  </article></section><section id="cat-restaurant" class="cat-section" style="--cat-color: #2d6a4f;">
+    <h2 class="cat-heading"><span class="icon">🍴</span> Restaurants <span class="cat-count">7</span></h2><article id="restaurant-osteria-more-e-macine" class="entry " style="--cat-color: #2d6a4f;" data-lat="44.6370732" data-lng="7.932104099999999" data-category="restaurant" data-name="Osteria More e Macine">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      
+      <div class="dist-chip dist-walk">Walkable</div>
+      <div class="drive-chip">8 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Osteria More e Macine</h3>
+    <p class="blurb">A loud, blackboard-menu osteria on La Morra&#39;s main street where the kitchen never strays far from tajarin al ragù and vitello tonnato — exactly what those dishes should be, at prices that reflect honesty rather than tourism.</p>
+    <p class="why"><strong>Why:</strong> Italy Segreta featured it; 4.3 across 5,690 Restaurant Guru reviews is the kind of volume that confirms locals keep coming back. Open continuously from lunch through late dinner, which makes it the easy default for a non-precious meal.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€25–35</dd></div>
+      <div><dt>Distance</dt><dd>Walkable (Via XX Settembre, 18 — La Morra center)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Recommended to call ahead; popular with locals</p>
+    <p class="seasonal-notes">Terrace open in May — request outdoor table.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.tripadvisor.com/Restaurant_Review-g815384-d2224965-Reviews-Osteria_More_e_Macine-La_Morra_Province_of_Cuneo_Piedmont.html" target="_blank" rel="noopener">Book →</a><a class="btn btn-link" href="https://osteria-more-e-macine.menufyy.com/" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="restaurant-belsit-in-langa" class="entry " style="--cat-color: #2d6a4f;" data-lat="44.6879619" data-lng="7.850664500000001" data-category="restaurant" data-name="Belsit in Langa">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">25 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Belsit in Langa</h3>
+    <p class="blurb">A winery restaurant owned by Giacomo Conterno — one of Barolo&#39;s most revered names — where every seat looks onto vineyard rows and the brasato al Barolo tastes like what that dish is supposed to be when the wine in the braise is taken seriously.</p>
+    <p class="why"><strong>Why:</strong> Italy Segreta featured. Conterno ownership is the credential; vineyard views and the brasato are why people stay through the evening.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€40–60</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (~20 min — Monforte d&#39;Alba area)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Book in advance; search &#39;Belsit in Langa&#39; for current contact</p>
+    <p class="seasonal-notes">No late-May issues anticipated.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://italysegreta.com/langhe-a-tavola/" target="_blank" rel="noopener">Book →</a></div>
+  </article><article id="restaurant-da-gemma" class="entry " style="--cat-color: #2d6a4f;" data-lat="44.5729056" data-lng="8.0196116" data-category="restaurant" data-name="Da Gemma">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">22 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Da Gemma</h3>
+    <p class="blurb">Gemma cooks vitello tonnato, tajarin con salsiccia, agnolotti del plin, and bunet in a warm, rustic Roddino room that feels like the Langhe before anyone called it a destination — and is typically booked six months out.</p>
+    <p class="why"><strong>Why:</strong> Italy Segreta calls it the platonic ideal of an authentic Langhe trattoria; the six-month lead time is itself the recommendation. Trattoria La Coccinella in Serravalle Langhe (also Italy Segreta) is the in-network fallback if May 2026 is already gone.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€30–40</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (~30 min — Roddino)</dd></div>
+    </dl>
+    <p class="booking-notes urgent"><strong>Booking:</strong> URGENT: May 2026 slots may already be full. Contact immediately by phone — search &#39;Da Gemma Roddino&#39; for current number. Fallback: Trattoria La Coccinella, Serravalle Langhe (Italy Segreta featured, founded 1998 by three brothers).</p>
+    <p class="seasonal-notes">Book immediately — 6-month lead time typical.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://italysegreta.com/langhe-a-tavola/" target="_blank" rel="noopener">Book →</a></div>
+  </article><article id="restaurant-l-osteria-del-vignaiolo" class="entry " style="--cat-color: #2d6a4f;" data-lat="44.6515828" data-lng="7.945508799999999" data-category="restaurant" data-name="L&#39;Osteria del Vignaiolo">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">3 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">L&#39;Osteria del Vignaiolo</h3>
+    <p class="blurb">A vineyard-surrounded room in the Santa Maria fraction with a wine list deliberately skewed toward small Barolo and Barbaresco producers — braised meats, vitello tonnato, boneless guinea fowl on a menu that trusts its ingredients without dressing them up.</p>
+    <p class="why"><strong>Why:</strong> Featured in Gambero Rosso International for both its small-producer wine focus and its garden terrace. Closed Wednesday and Thursday, which constrains the calendar more than most.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€35–50</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (Frazione Santa Maria, 12 — ~5 min)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Closed Wed–Thu. Call +39 0173 50335 or +39 333 540 0600. Hours: 12:30–13:45 / 19:45–21:30</p>
+    <p class="seasonal-notes">Open Mon, Tue, Fri, Sat, Sun only.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="http://osteriadelvignaiolo.it/" target="_blank" rel="noopener">Book →</a></div>
+  </article><article id="restaurant-nesto" class="entry " style="--cat-color: #2d6a4f;" data-lat="44.6361724" data-lng="7.9283123" data-category="restaurant" data-name="Nesto">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">10 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Nesto</h3>
+    <p class="blurb">A bright, vine-flanked dining room where carpione eel, vitello tonnato, and tajarin al ragù form the spine of a menu built around the Langhe&#39;s pantry — and the bunet at the end is what closes the meal properly.</p>
+    <p class="why"><strong>Why:</strong> Featured in Gambero Rosso International, specifically for the bunet and a by-the-bottle cellar that leans hard into Barolo and Barbaresco. Lunch runs cheaper than dinner without losing the kitchen.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€40–60 (dinner); ~€30–40 (lunch)</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (via Fontane, 22 — ~5 min from La Morra)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Call +39 0173 387138</p>
+    <p class="seasonal-notes">No late-May issues noted.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.tripadvisor.com/Restaurant_Review-g815384-d15057980-Reviews-Nesto-La_Morra_Province_of_Cuneo_Piedmont.html" target="_blank" rel="noopener">Book →</a></div>
+  </article><article id="restaurant-osteria-veglio" class="entry " style="--cat-color: #2d6a4f;" data-lat="44.6371214" data-lng="7.955391499999998" data-category="restaurant" data-name="Osteria Veglio">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">6 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Osteria Veglio</h3>
+    <p class="blurb">A 1920s kindergarten converted into a restaurant at the valley edge of Annunziata, with stuffed courgette flowers, agnolotti del plin, and seasonal game on the menu — and the best terrace view across the Langhe in La Morra.</p>
+    <p class="why"><strong>Why:</strong> Featured in both Gambero Rosso International and Italy Segreta, with the agnolotti del plin singled out by name. Two couples run the room, with Massimo Corso in the kitchen; the by-the-glass list reaches deep into Barolo and Barbaresco.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€35–50</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (Frazione Annunziata, 9 — ~3 min)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Call +39 0173 509341</p>
+    <p class="seasonal-notes">Terrace open in May — request it.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.tripadvisor.com/Restaurant_Review-g815384-d1503904-Reviews-Osteria_Veglio-La_Morra_Province_of_Cuneo_Piedmont.html" target="_blank" rel="noopener">Book →</a></div>
+  </article><article id="restaurant-trattoria-antica-torre" class="entry " style="--cat-color: #2d6a4f;" data-lat="44.7274131" data-lng="8.0806881" data-category="restaurant" data-name="Trattoria Antica Torre">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">23 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Trattoria Antica Torre</h3>
+    <p class="blurb">The natural lunch stop after Produttori del Barbaresco — open since the 1980s under the Barbaresco tower, with tajarin made from 20 to 22 eggs per kilo of flour that Italy Segreta calls the best in the Langhe.</p>
+    <p class="why"><strong>Why:</strong> Italy Segreta&#39;s flat claim that this tajarin is the best in the Langhe is the kind of specific endorsement that earns the booking. Shaded terrace, moderate price, and the geographic logic of pairing it with a Produttori visit closes the case.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€30–45</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (~35 min — Barbaresco village)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Recommended; contact locally via TripAdvisor listing</p>
+    <p class="seasonal-notes">Pairs naturally with a Produttori del Barbaresco visit same day.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.tripadvisor.com/Restaurant_Review-g1511483-Reviews-Trattoria_Antica_Torre-Barbaresco_Province_of_Cuneo_Piedmont.html" target="_blank" rel="noopener">Book →</a></div>
+  </article></section><section id="cat-golf" class="cat-section" style="--cat-color: #3d7a3d;">
+    <h2 class="cat-heading"><span class="icon">⛳</span> Golf <span class="cat-count">2</span></h2><article id="golf-barolo-golf-club" class="entry " style="--cat-color: #3d7a3d;" data-lat="44.6013141" data-lng="7.908903499999999" data-category="golf" data-name="Barolo Golf Club">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">⛳</span> Golf</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">16 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Barolo Golf Club</h3>
+    <p class="blurb">Eighteen holes designed by José María Olazábal&#39;s team and laid directly into the Barolo DOCG vineyard landscape — par 71, with the Langhe hills in every sightline and the estates whose wines you&#39;re drinking all week visible from the fairways.</p>
+    <p class="why"><strong>Why:</strong> The Borgata Roggeri lodging recommends it directly; Olazábal is a two-time Masters champion; visitors play without a handicap requirement, which makes it the simpler of the two regional options. May is prime, so book midweek.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€30 (weekday 18 holes); ~€50 (weekend 18 holes)</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (~15–20 min — Località Saccati 11, Novello 12060)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Call +39 3289836767 or visit golfbarolo.it; book 1–2 weeks ahead in May; midweek preferred</p>
+    <p class="seasonal-notes">May is prime season — course in excellent condition but popular with Turin weekend golfers. Book midweek.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="http://www.golfbarolo.it" target="_blank" rel="noopener">Book →</a></div>
+  </article><article id="golf-golf-club-cherasco" class="entry " style="--cat-color: #3d7a3d;" data-lat="44.6618915" data-lng="7.8692229" data-category="golf" data-name="Golf Club Cherasco">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">⛳</span> Golf</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">22 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Golf Club Cherasco</h3>
+    <p class="blurb">An 18-hole 1979 parkland course tucked below the medieval hilltop town of Cherasco, framed by 1,500 classified oaks and pines at the confluence of the Tanaro and Stura — a classic provincial layout with Alps views on clear days.</p>
+    <p class="why"><strong>Why:</strong> Featured on Leading Courses and Golf &amp; More; designed by Marco Croze. The regional fallback if Barolo Golf Club&#39;s calendar doesn&#39;t cooperate — though here the handicap certificate from a home club is mandatory, so it has to be packed.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€35–60 (contact direct for current rates)</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (~25 min — Via Fraschetta 8, Cherasco CN 12062)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Valid handicap certificate from home club is MANDATORY. Call +39 (0)172 489772.</p>
+    <p class="seasonal-notes">Handicap certificate required — Brooks and Angela should bring one or have digital access. May conditions are fine.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.golfcherasco.com/" target="_blank" rel="noopener">Book →</a></div>
+  </article></section>
+    </main>
+  </div>
+</div>
+<script>
+const CATEGORY_META = {"wine_tasting":{"label":"Wine tastings","icon":"🍷","color":"#8e1a3a"},"vermouth_tour":{"label":"Vermouth tours","icon":"🥃","color":"#a05a2c"},"aperitivo_bar":{"label":"Aperitivo bars","icon":"🍸","color":"#c14d2c"},"restaurant":{"label":"Restaurants","icon":"🍴","color":"#2d6a4f"},"golf":{"label":"Golf","icon":"⛳","color":"#3d7a3d"},"beach":{"label":"Beaches","icon":"🏖","color":"#0077b6"},"day_trip":{"label":"Day trips","icon":"🚆","color":"#5a4fcf"},"duomo":{"label":"Duomo","icon":"⛪","color":"#6b4423"},"last_supper":{"label":"Last Supper","icon":"🎨","color":"#7a2c8a"},"bar":{"label":"Bars","icon":"🍸","color":"#c14d2c"},"canal":{"label":"Navigli","icon":"🛶","color":"#1d7c8c"},"shopping":{"label":"Shopping","icon":"🛍","color":"#b8860b"}};
+
+// Build a custom-styled SVG pin as an HTMLElement for AdvancedMarkerElement.
+// AdvancedMarkerElement places the bottom-center of the content at the geo
+// position; the SVG path's pin tip sits ~2px above bottom-center, which lands
+// the tip on the location.
+function buildPinContent(emoji, color, large = false) {
+  const w = large ? 44 : 40;
+  const h = large ? 56 : 52;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 52" width="${w}" height="${h}">
+    <path d="M20 2 C10 2 2 10 2 20 c0 12 18 30 18 30 s18-18 18-30 c0-10-8-18-18-18z" fill="${color}" stroke="white" stroke-width="2"/>
+    <circle cx="20" cy="20" r="11" fill="white"/>
+    <text x="20" y="26" font-size="14" text-anchor="middle">${emoji}</text>
+  </svg>`;
+  const wrapper = document.createElement("div");
+  wrapper.style.cursor = "pointer";
+  wrapper.innerHTML = svg;
+  return wrapper;
+}
+
+async function initMap() {
+  // Load core map + marker libraries dynamically — required pattern when
+  // loading=async is set on the script tag.
+  const [{ Map: GMap, InfoWindow }, { AdvancedMarkerElement }] = await Promise.all([
+    google.maps.importLibrary("maps"),
+    google.maps.importLibrary("marker"),
+  ]);
+
+  const map = new GMap(document.getElementById("map"), {
+    center: { lat: 44.6448368, lng: 7.946341599999999 },
+    zoom: 11,
+    // mapId is required for AdvancedMarkerElement. DEMO_MAP_ID is Google's
+    // public default for development use; swap for a Cloud-configured Map ID
+    // if custom styling is needed later.
+    mapId: "DEMO_MAP_ID",
+    mapTypeControl: true,
+    streetViewControl: false,
+    fullscreenControl: true,
+  });
+
+  new AdvancedMarkerElement({
+    map,
+    position: { lat: 44.6448368, lng: 7.946341599999999 },
+    title: "Borgata Roggeri, 47, La Morra 12064",
+    content: buildPinContent("🏠", "#1c1917", true),
+    zIndex: 1000,
+  });
+
+  const bounds = new google.maps.LatLngBounds();
+  bounds.extend({ lat: 44.6448368, lng: 7.946341599999999 });
+
+  const infoWindow = new InfoWindow();
+
+  // Group entries by lat/lng so co-located cards (Cantina Contratto cross-listing)
+  // share a single marker with both cards in the info window.
+  const byCoord = new Map();
+  document.querySelectorAll(".entry").forEach((el) => {
+    const lat = parseFloat(el.dataset.lat);
+    const lng = parseFloat(el.dataset.lng);
+    if (!lat || !lng) return;
+    const key = lat.toFixed(5) + "," + lng.toFixed(5);
+    if (!byCoord.has(key)) byCoord.set(key, []);
+    byCoord.get(key).push(el);
+  });
+
+  byCoord.forEach((entries) => {
+    const first = entries[0];
+    const lat = parseFloat(first.dataset.lat);
+    const lng = parseFloat(first.dataset.lng);
+    const cat = first.dataset.category;
+    const meta = CATEGORY_META[cat];
+
+    const marker = new AdvancedMarkerElement({
+      map,
+      position: { lat, lng },
+      title: first.dataset.name,
+      content: buildPinContent(meta.icon, meta.color),
+      gmpClickable: true,
+    });
+    bounds.extend({ lat, lng });
+
+    marker.addEventListener("gmp-click", () => {
+      const cards = entries.map((el) => {
+        const name = el.dataset.name;
+        const c = el.dataset.category;
+        const m = CATEGORY_META[c];
+        const blurb = el.querySelector(".blurb")?.textContent ?? "";
+        const distChip = el.querySelector(".dist-chip")?.textContent ?? "";
+        const drive = el.querySelector(".drive-chip")?.textContent ?? "";
+        const id = el.id;
+        return `<div style="margin-bottom:10px">
+          <div class="iw-name">${name}</div>
+          <div class="iw-cat">${m.icon} ${m.label} · ${distChip}${drive ? " · " + drive : ""}</div>
+          <div class="iw-blurb">${blurb}</div>
+          <a class="iw-link" href="#${id}">Read full entry ↓</a>
+        </div>`;
+      }).join("");
+      infoWindow.setContent('<div>' + cards + '</div>');
+      infoWindow.open({ map, anchor: marker });
+    });
+  });
+
+  if (!bounds.isEmpty()) map.fitBounds(bounds, 60);
+}
+window.initMap = initMap;
+</script>
+<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBF8yw8XDGj4rtg1EMxkbEfN-Jp4ZJX8c0&callback=initMap&loading=async&v=weekly"></script>
+</body>
+</html>

@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Liguria — Sestri Levante &amp; the Riviera · May 29 – June 3, 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --bg: #faf7f2;
+  --paper: #ffffff;
+  --ink: #1c1917;
+  --ink-soft: #57534e;
+  --border: #e7e5e4;
+  --accent: #8e1a3a;
+  --warn-bg: #fef3c7;
+  --warn-ink: #78350f;
+  --crit-bg: #fee2e2;
+  --crit-ink: #991b1b;
+  --high-bg: #ffedd5;
+  --high-ink: #9a3412;
+  --med-bg: #fef9c3;
+  --med-ink: #854d0e;
+  --low-bg: #f5f5f4;
+  --low-ink: #44403c;
+  --ok-bg: #dcfce7;
+  --ok-ink: #166534;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 16px;
+}
+a { color: var(--accent); }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 24px; }
+header.page-head {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+}
+header.page-head h1 {
+  font-family: Georgia, "New York", serif;
+  font-weight: 600;
+  margin: 0 0 8px;
+  font-size: 2.4rem;
+  letter-spacing: -0.01em;
+}
+header.page-head .sub {
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+header.page-head .lodging {
+  margin-top: 12px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .toc { position: static !important; }
+}
+
+/* TOC */
+.toc {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 0.92rem;
+}
+.toc h2 { margin: 0 0 12px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+.toc-cat { margin-bottom: 10px; }
+.toc-cat summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 6px 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-left: 3px solid var(--cat-color);
+  padding-left: 8px;
+}
+.toc-cat summary::-webkit-details-marker { display: none; }
+.toc-cat .icon { font-size: 1rem; }
+.toc-cat .count { margin-left: auto; color: var(--ink-soft); font-weight: 400; font-size: 0.82rem; }
+.toc-cat ul { list-style: none; padding: 4px 0 8px 12px; margin: 0; }
+.toc-cat li { padding: 3px 0; display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.toc-cat li a { color: var(--ink); text-decoration: none; flex: 1; }
+.toc-cat li a:hover { color: var(--accent); text-decoration: underline; }
+.dist-tag {
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.dist-walk { background: #d1fae5; color: #065f46; }
+.dist-short { background: #fef9c3; color: #854d0e; }
+.dist-day { background: #ddd6fe; color: #4c1d95; }
+.dist-unknown { background: var(--low-bg); color: var(--low-ink); }
+
+/* Map */
+#map {
+  width: 100%;
+  height: 520px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+.map-legend {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+}
+.map-legend .leg-item {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.85rem;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+/* Urgent banners */
+.urgent-section {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+.urgent-section h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.urgent-row {
+  display: flex; gap: 12px;
+  padding: 10px 12px; border-radius: 8px;
+  margin-bottom: 6px;
+  align-items: flex-start;
+}
+.urgent-row.urg-critical { background: var(--crit-bg); color: var(--crit-ink); }
+.urgent-row.urg-high { background: var(--high-bg); color: var(--high-ink); }
+.urgent-row.urg-medium { background: var(--med-bg); color: var(--med-ink); }
+.urgent-row.urg-low { background: var(--low-bg); color: var(--low-ink); }
+.urgent-pill {
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  background: rgba(255,255,255,0.55);
+  border-radius: 4px;
+  flex: 0 0 auto;
+  text-transform: uppercase;
+}
+.urgent-body { flex: 1; }
+.urgent-name { font-weight: 600; margin-right: 8px; color: inherit; }
+.urgent-note { font-size: 0.92rem; }
+
+/* Scout notes (Liguria) */
+.scout-notes {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+}
+.scout-notes h2 { margin: 0 0 10px; font-size: 1.05rem; }
+.scout-notes ul { margin: 0; padding-left: 20px; }
+.scout-notes li { margin-bottom: 8px; }
+
+/* Category sections */
+.cat-section { margin-top: 32px; }
+.cat-heading {
+  font-family: Georgia, "New York", serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 2px solid var(--cat-color);
+  padding-bottom: 6px;
+  margin-bottom: 16px;
+}
+.cat-heading .icon { font-size: 1.3rem; }
+.cat-count {
+  font-size: 0.78rem; font-weight: 400;
+  color: var(--ink-soft);
+  margin-left: auto;
+}
+
+/* Entry cards */
+.entry {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--cat-color);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  scroll-margin-top: 16px;
+}
+.entry.skip { opacity: 0.6; }
+.skip-banner {
+  background: var(--low-bg);
+  color: var(--low-ink);
+  font-size: 0.82rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.entry-head {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  margin-bottom: 8px;
+}
+.cat-chip, .sub-chip, .dist-chip, .drive-chip, .booking-chip {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.cat-chip { background: var(--cat-color); color: white; font-weight: 500; }
+.sub-chip { background: var(--low-bg); color: var(--low-ink); font-style: italic; }
+.dist-chip.dist-walk { background: #d1fae5; color: #065f46; }
+.dist-chip.dist-short { background: #fef9c3; color: #854d0e; }
+.dist-chip.dist-day { background: #ddd6fe; color: #4c1d95; }
+.dist-chip.dist-unknown { background: var(--low-bg); color: var(--low-ink); }
+.drive-chip { background: #e0f2fe; color: #075985; }
+.booking-chip.booking-required { background: var(--high-bg); color: var(--high-ink); font-weight: 500; }
+.booking-chip.walk-in { background: var(--ok-bg); color: var(--ok-ink); }
+.entry-name {
+  margin: 6px 0 8px;
+  font-family: Georgia, "New York", serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.blurb { margin: 0 0 10px; }
+.why { margin: 0 0 12px; color: var(--ink-soft); font-size: 0.95rem; }
+.why strong { color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px;
+  margin: 10px 0;
+  font-size: 0.9rem;
+}
+.meta-grid div { border-top: 1px solid var(--border); padding-top: 5px; }
+.meta-grid dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); margin: 0; }
+.meta-grid dd { margin: 0; font-weight: 500; }
+.booking-notes {
+  background: var(--low-bg);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.88rem;
+  margin: 10px 0;
+}
+.booking-notes.urgent { background: var(--crit-bg); color: var(--crit-ink); }
+.urgent-notes {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.88rem;
+  margin: 10px 0;
+}
+.seasonal-notes {
+  background: #f0f9ff;
+  color: #075985;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  margin: 10px 0;
+}
+.bar-recs {
+  background: var(--low-bg);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-size: 0.92rem;
+}
+.bar-recs summary { cursor: pointer; font-weight: 500; }
+.bar-recs ul { margin: 8px 0 0; padding-left: 20px; }
+.bar-recs li { margin-bottom: 4px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn {
+  text-decoration: none;
+  font-size: 0.88rem;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+  display: inline-block;
+}
+.btn-book { background: var(--cat-color); color: white; }
+.btn-book-backup { background: #94a3b8; color: white; }
+.btn-link { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+
+/* Itinerary suggestion (Milan) */
+.itinerary {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-top: 32px;
+}
+.itinerary h2 {
+  font-family: Georgia, serif;
+  margin: 0 0 12px;
+  font-size: 1.4rem;
+}
+.itinerary .day { margin-bottom: 14px; }
+.itinerary .day-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+/* Info window */
+.gm-style-iw .iw-name { font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; }
+.gm-style-iw .iw-cat { font-size: 0.78rem; color: #57534e; margin-bottom: 6px; }
+.gm-style-iw .iw-blurb { font-size: 0.88rem; line-height: 1.4; margin-bottom: 8px; max-width: 320px; }
+.gm-style-iw .iw-link { font-size: 0.85rem; color: var(--accent); text-decoration: none; font-weight: 500; }
+.gm-style-iw .iw-link:hover { text-decoration: underline; }
+
+/* Print */
+@media print {
+  .toc { position: static; max-height: none; }
+  #map { height: 380px; page-break-inside: avoid; }
+  .entry { page-break-inside: avoid; box-shadow: none; }
+  .layout { grid-template-columns: 220px 1fr; }
+  body { font-size: 11pt; background: white; }
+  .actions { display: none; }
+  a { color: var(--ink); text-decoration: none; }
+  a[href]:after { content: " (" attr(href) ")"; font-size: 9pt; color: #888; word-break: break-all; }
+  .bar-recs { display: block; }
+  .bar-recs summary { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page-head">
+    <h1>Liguria — Sestri Levante &amp; the Riviera</h1>
+    <p class="sub">May 29 – June 3, 2026 · 25 entries across beaches, day trips, restaurants, and golf</p>
+    <p class="lodging">🏠 Base: Via Villa Ragone 5, Sestri Levante, Liguria 16039</p>
+  </header>
+
+  <section class="scout-notes">
+        <h2>Scout's read — the trip logic in six lines</h2>
+        <ul><li>Balin is the standout dinner — Michelin-listed, creative, genuinely exciting. Book it first, before any other reservation.</li><li>Recco focaccia is not optional. It is a 20-minute drive and the kind of food experience that becomes the story of the trip.</li><li>Beach logic: Baia del Silenzio is a morning walk; Baia delle Favole is the full-day beach; Levanto is the trip if they want real sand without a stabilimento structure.</li><li>Golf: Rapallo is the clear call — closest, most scenic, historically significant. If a Tuesday falls on their preferred golf day, St. Anna is the fallback (open 7 days).</li><li>Cinque Terre logistics: buy the Cinque Terre Train Card online (card.parconazionale5terre.it) to skip station queues. Vernazza + Monterosso is a full day. Four or five villages in one day is too much.</li><li>Day trip sequencing: Camogli + Recco pairs naturally as one half-day (same road). Portofino/Santa Margherita is a separate day. Cinque Terre is its own full day. Genoa works as a rainy-day or culture half-day.</li></ul>
+      </section>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Table of contents"><h2>On this page</h2><details open class="toc-cat" style="--cat-color: #0077b6;"><summary><span class="icon">🏖</span> Beaches <span class="count">6</span></summary><ul><li><a href="#beach-bagni-sporting-baia-delle-favole">Bagni Sporting (Baia delle Favole)</a> <span class="dist-tag dist-walk">Walkable</span></li><li><a href="#beach-baia-del-silenzio">Baia del Silenzio</a> <span class="dist-tag dist-walk">Walkable</span></li><li><a href="#beach-baia-delle-favole-free-sections">Baia delle Favole (free sections)</a> <span class="dist-tag dist-walk">Walkable</span></li><li><a href="#beach-sottomarino-beach">Sottomarino Beach</a> <span class="dist-tag dist-walk">Walkable</span></li><li><a href="#beach-borgo-rena-beach">Borgo Renà Beach</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#beach-levanto-beach">Levanto Beach</a> <span class="dist-tag dist-day">Day trip</span></li></ul></details><details open class="toc-cat" style="--cat-color: #5a4fcf;"><summary><span class="icon">🚆</span> Day trips <span class="count">6</span></summary><ul><li><a href="#day_trip-camogli-and-san-fruttuoso">Camogli and San Fruttuoso</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#day_trip-recco-focaccia-di-recco-pilgrimage">Recco — focaccia di Recco pilgrimage</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#day_trip-cinque-terre-vernazza-and-monterosso-focus">Cinque Terre — Vernazza and Monterosso focus</a> <span class="dist-tag dist-day">Day trip</span></li><li><a href="#day_trip-genoa-caruggi-san-lorenzo-pesto-at-the-source">Genoa — caruggi, San Lorenzo, pesto at the source</a> <span class="dist-tag dist-day">Day trip</span></li><li><a href="#day_trip-levanto-sandy-beach-and-cinque-terre-gateway">Levanto — sandy beach and Cinque Terre gateway</a> <span class="dist-tag dist-day">Day trip</span></li><li><a href="#day_trip-portofino-via-santa-margherita-ligure">Portofino via Santa Margherita Ligure</a> <span class="dist-tag dist-day">Day trip</span></li></ul></details><details open class="toc-cat" style="--cat-color: #2d6a4f;"><summary><span class="icon">🍴</span> Restaurants <span class="count">10</span></summary><ul><li><a href="#restaurant-enoteca-grazia">Enoteca Grazia</a> <span class="dist-tag dist-walk">Walkable</span></li><li><a href="#restaurant-osteria-mattana">Osteria Mattana</a> <span class="dist-tag dist-walk">Walkable</span></li><li><a href="#restaurant-panificio-tosi">Panificio Tosi</a> <span class="dist-tag dist-walk">Walkable</span></li><li><a href="#restaurant-polpo-mario">Polpo Mario</a> <span class="dist-tag dist-walk">Walkable</span></li><li><a href="#restaurant-ristorante-portobello">Ristorante Portobello</a> <span class="dist-tag dist-walk">Walkable</span></li><li><a href="#restaurant-balin">Balin</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#restaurant-focacceria-manuelina-recco">Focacceria Manuelina (Recco)</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#restaurant-pesce-balla">Pesce Balla</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#restaurant-ristorante-dei-castelli">Ristorante dei Castelli</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#restaurant-trattoria-antico-tannino">Trattoria Antico Tannino</a> <span class="dist-tag dist-short">Short drive</span></li></ul></details><details open class="toc-cat" style="--cat-color: #3d7a3d;"><summary><span class="icon">⛳</span> Golf <span class="count">3</span></summary><ul><li><a href="#golf-golf-club-rapallo">Golf Club Rapallo</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#golf-golf-club-garlenda">Golf Club Garlenda</a> <span class="dist-tag dist-day">Day trip</span></li><li><a href="#golf-golf-club-genova-st-anna">Golf Club Genova St. Anna</a> <span class="dist-tag dist-day">Day trip</span></li></ul></details></nav>
+    <main>
+      <div class="map-legend">
+    <span class="leg-item"><span style="font-size:1.05em">🏠</span> Lodging</span>
+    <span class="leg-item" style="border-color: #0077b6"><span style="font-size:1.05em">🏖</span> Beaches</span><span class="leg-item" style="border-color: #5a4fcf"><span style="font-size:1.05em">🚆</span> Day trips</span><span class="leg-item" style="border-color: #2d6a4f"><span style="font-size:1.05em">🍴</span> Restaurants</span><span class="leg-item" style="border-color: #3d7a3d"><span style="font-size:1.05em">⛳</span> Golf</span>
+  </div>
+      <div id="map"></div>
+      <section id="cat-beach" class="cat-section" style="--cat-color: #0077b6;">
+    <h2 class="cat-heading"><span class="icon">🏖</span> Beaches <span class="cat-count">6</span></h2><article id="beach-bagni-sporting-baia-delle-favole" class="entry " style="--cat-color: #0077b6;" data-lat="44.2699924" data-lng="9.3887716" data-category="beach" data-name="Bagni Sporting (Baia delle Favole)">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🏖</span> Beaches</div>
+      <div class="sub-chip">stabilimento</div>
+      <div class="dist-chip dist-walk">Walkable</div>
+      <div class="drive-chip">6 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Bagni Sporting (Baia delle Favole)</h3>
+    <p class="blurb">Centrally located stabilimento on Baia delle Favole with the full kit — umbrellas, sunbeds, changing rooms, play area — uncomplicated, well-rated, and the right answer for a day where the beach itself is the point.</p>
+    <p class="why"><strong>Why:</strong> Spiagge.it consistently ranks it well for service and central position on the main beach. Day-rate booking, no fuss, late-May availability is generally fine.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€15–25/day estimated</dd></div>
+      <div><dt>Distance</dt><dd>Walkable</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Book via spiagge.it; late May availability generally good</p>
+    <p class="seasonal-notes">Umbrella + chairs bookable by the day.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.spiagge.it/stabilimenti-balneari/sestri-levante/" target="_blank" rel="noopener">Book →</a></div>
+  </article><article id="beach-baia-del-silenzio" class="entry " style="--cat-color: #0077b6;" data-lat="44.2674988" data-lng="9.3943687" data-category="beach" data-name="Baia del Silenzio">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🏖</span> Beaches</div>
+      <div class="sub-chip">free</div>
+      <div class="dist-chip dist-walk">Walkable</div>
+      <div class="drive-chip">6 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Baia del Silenzio</h3>
+    <p class="blurb">The 300-meter crescent that gives Sestri Levante its postcard — calm water, pastel houses, and one of the rare Italian beaches still quiet enough that the name (Bay of Silence) doesn&#39;t read as marketing.</p>
+    <p class="why"><strong>Why:</strong> Lonely Planet and Italia.it both anchor their Sestri coverage on it; one of the most photographed beaches on the Riviera di Levante. Local ordinance forbids BYO umbrellas, so rent from the stabilimenti at the edges or arrive early.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€0 entry; ~€10–15 to rent chair + umbrella from adjacent beach clubs (note: BYO umbrella/tent prohibited by local ordinance)</dd></div>
+      <div><dt>Distance</dt><dd>Walkable (~20 min)</dd></div>
+    </dl>
+    
+    <p class="seasonal-notes">Late May is shoulder season — manageable crowds before Italian school holidays. Free-beach-but-no-BYO-shade rule is actively enforced; rent from stabilimenti at edges or arrive early.</p>
+    
+    <div class="actions"><a class="btn btn-link" href="https://www.sestri-levante.net/en/baia-del-silenzio/" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="beach-baia-delle-favole-free-sections" class="entry " style="--cat-color: #0077b6;" data-lat="44.2716398" data-lng="9.3925571" data-category="beach" data-name="Baia delle Favole (free sections)">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🏖</span> Beaches</div>
+      <div class="sub-chip">free</div>
+      <div class="dist-chip dist-walk">Walkable</div>
+      <div class="drive-chip">4 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Baia delle Favole (free sections)</h3>
+    <p class="blurb">Sestri&#39;s main 1.5-kilometer beach, named for Hans Christian Andersen, who came in 1833 and called it the Bay of Fairy Tales — fine sand near the harbor end, free stretches woven between beach clubs along the entire arc.</p>
+    <p class="why"><strong>Why:</strong> Blue Flag water and the default beach for residents rather than visitors. The cleanest example of how Italians actually use a beach — patches of free sand between paid stabilimenti, first-come-first-served on the public sections.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€0 for free sections; €15–25 at stabilimenti for umbrella + 2 chairs</dd></div>
+      <div><dt>Distance</dt><dd>Walkable (~20 min)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Stabilimenti booking recommended for weekends even in late May</p>
+    <p class="seasonal-notes">Late May is before peak; stabilimenti open with full services. Free sections are first-come-first-served.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.spiagge.it/stabilimenti-balneari/sestri-levante/" target="_blank" rel="noopener">Book →</a><a class="btn btn-link" href="https://www.lecinqueterre.org/sestrilevantespiagge.php" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="beach-sottomarino-beach" class="entry " style="--cat-color: #0077b6;" data-lat="44.2711799" data-lng="9.3850953" data-category="beach" data-name="Sottomarino Beach">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🏖</span> Beaches</div>
+      <div class="sub-chip">stabilimento</div>
+      <div class="dist-chip dist-walk">Walkable</div>
+      <div class="drive-chip">7 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Sottomarino Beach</h3>
+    <p class="blurb">A beach club on the Baia delle Favole with a full cocktail bar, sunbeds, and a social atmosphere — the right setup for a full day of organized sun where shade and drinks are already handled.</p>
+    <p class="why"><strong>Why:</strong> One of the most-reviewed stabilimenti in Sestri on Spiagge.it; the bar runs into the evening, which makes it the only beach club in town that earns the day-into-aperitivo arc.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€15–25/day estimated for umbrella + 2 sunbeds; food and drinks extra</dd></div>
+      <div><dt>Distance</dt><dd>Walkable</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Book online via their site or spiagge.it; weekends fill even in late May — book at least a few days ahead</p>
+    <p class="seasonal-notes">Bar open through evening.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://sottomarinobeach.it/" target="_blank" rel="noopener">Book →</a></div>
+  </article><article id="beach-borgo-rena-beach" class="entry " style="--cat-color: #0077b6;" data-lat="44.2649383" data-lng="9.425524" data-category="beach" data-name="Borgo Renà Beach">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🏖</span> Beaches</div>
+      <div class="sub-chip">stabilimento</div>
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">5 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Borgo Renà Beach</h3>
+    <p class="blurb">A quieter beach club in Riva Trigoso just south of Sestri — gravel and sand, crystal water, kayak and SUP rentals, and a Ligurian-cuisine terrace that runs from breakfast through 10pm dinner.</p>
+    <p class="why"><strong>Why:</strong> Spiagge.it specifically flags it for clearer water and a less-crowded setting than the main bays. The good shoulder-season pick before the Italian summer rush arrives in earnest.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€15–25/day estimated</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (~5 min south)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Book via borgorenabeach.it or spiagge.it</p>
+    <p class="seasonal-notes">Restaurant open breakfast through 10pm dinner. Good shoulder-season pick before the Italian summer rush.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.spiagge.it/stabilimenti-balneari/14209-borgo-rena-beach/" target="_blank" rel="noopener">Book →</a><a class="btn btn-link" href="https://www.borgorenabeach.it/" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="beach-levanto-beach" class="entry " style="--cat-color: #0077b6;" data-lat="44.172686" data-lng="9.6050406" data-category="beach" data-name="Levanto Beach">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🏖</span> Beaches</div>
+      <div class="sub-chip">free</div>
+      <div class="dist-chip dist-day">Day trip</div>
+      <div class="drive-chip">37 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Levanto Beach</h3>
+    <p class="blurb">The rare wide sandy beach on a coast that&#39;s mostly pebbles — a genuine treat — best stitched into a Cinque Terre day since Levanto is the northernmost stop on the Cinque Terre Express, with medieval streets and harbor boats stacked on top.</p>
+    <p class="why"><strong>Why:</strong> The Rick Steves community and several Ligurian guides all flag Levanto specifically as unusually sandy for this stretch of coast. Trailhead for the scenic walk down to Monterosso, which makes it more than just a beach.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€0 access; stabilimenti sections ~€15–25</dd></div>
+      <div><dt>Distance</dt><dd>Day trip (~35 min by train)</dd></div>
+    </dl>
+    
+    <p class="seasonal-notes">Train from Sestri Levante runs regularly. Also the trailhead for the scenic hike down to Monterosso al Mare.</p>
+    
+    <div class="actions"><a class="btn btn-link" href="https://www.cinque-terre.org/en/day-trips" target="_blank" rel="noopener">Website ↗</a></div>
+  </article></section><section id="cat-day_trip" class="cat-section" style="--cat-color: #5a4fcf;">
+    <h2 class="cat-heading"><span class="icon">🚆</span> Day trips <span class="cat-count">6</span></h2><article id="day_trip-camogli-and-san-fruttuoso" class="entry " style="--cat-color: #5a4fcf;" data-lat="44.3492425" data-lng="9.1542774" data-category="day_trip" data-name="Camogli and San Fruttuoso">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🚆</span> Day trips</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">30 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Camogli and San Fruttuoso</h3>
+    <p class="blurb">A tower of pastel houses above a working harbor — Liguria&#39;s most genuinely beautiful fishing village — and an optional ferry to the boat-access-only San Fruttuoso Abbey, with the Cristo degli Abissi bronze submerged 17 meters below the bay. Eat focaccia di Recco hot from the oven at Focacceria Revello on the promenade.</p>
+    <p class="why"><strong>Why:</strong> Italy Segreta cites it over Portofino for authenticity and real-village character; less touristed and still a fishing town. Pairs naturally with a Recco focaccia stop on the same road, which is how I&#39;d build the half-day.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>Ferry to San Fruttuoso ~€12–14 return; focaccia €5–10; total day ~€40–60pp</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (~30–35 min)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> San Fruttuoso ferries run on schedule from Camogli harbor in season</p>
+    <p class="seasonal-notes">Focacceria Revello has a queue that moves fast — worth it. Easy to combine with a Recco focaccia stop on the same road.</p>
+    
+    <div class="actions"><a class="btn btn-link" href="https://casamiatours.com/day-trip-camogli-san-fruttuoso/" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="day_trip-recco-focaccia-di-recco-pilgrimage" class="entry " style="--cat-color: #5a4fcf;" data-lat="44.3689421" data-lng="9.150610000000002" data-category="day_trip" data-name="Recco — focaccia di Recco pilgrimage">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🚆</span> Day trips</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">24 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Recco — focaccia di Recco pilgrimage</h3>
+    <p class="blurb">The PGI-protected focaccia di Recco — paper-thin dough wrapped around molten stracchino — can only be called authentic in four towns, and Recco is the source. Manuelina has been making it since 1885 (fourth generation now); Panificio Moltedo since 1874.</p>
+    <p class="why"><strong>Why:</strong> Gambero Rosso, Italy Segreta, and La Cucina Italiana all treat it as a non-negotiable Ligurian food experience. Twenty minutes from Sestri and the kind of meal that becomes the story of the trip rather than a footnote.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€10–20 (bakery counter cheaper; seated restaurant higher)</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (~20–25 min)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Bakeries walk-in; Manuelina restaurant recommends booking (Via Roma 296, Recco). Gambero Rosso alternative: Panificio Moltedo dal 1874, Via XX Settembre 2.</p>
+    <p class="seasonal-notes">Best eaten hot from the oven. Easy to combine with Camogli as a half-day (same road).</p>
+    
+    <div class="actions"><a class="btn btn-link" href="https://italysegreta.com/focaccia-di-recco-recipe-the-most-addictive-italian-food/" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="day_trip-cinque-terre-vernazza-and-monterosso-focus" class="entry " style="--cat-color: #5a4fcf;" data-lat="44.1353502" data-lng="9.6827957" data-category="day_trip" data-name="Cinque Terre — Vernazza and Monterosso focus">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🚆</span> Day trips</div>
+      
+      <div class="dist-chip dist-day">Day trip</div>
+      <div class="drive-chip">1h 11m drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Cinque Terre — Vernazza and Monterosso focus</h3>
+    <p class="blurb">Five cliff-hanging fishing villages above terraced vineyards and turquoise water — Vernazza for the most photogenic harbor and trail access in both directions, Monterosso for the only real sand and the best seafood lunch, the Sentiero Azzurro coastal trail in between.</p>
+    <p class="why"><strong>Why:</strong> Stanley Tucci shot his Liguria episode here; Anthony Bourdain ate his way through; Lonely Planet treats it as the defining Ligurian experience. Late May lands before Italian school holidays, which is the only window where the villages aren&#39;t at full capacity. Avoid 10am–4pm in any single village.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>Cinque Terre Train Card €17.30–29/day; lunch ~€20–35pp; total day ~€50–70pp</dd></div>
+      <div><dt>Distance</dt><dd>Day trip (~40 min by train to Monterosso; ~45 min to Vernazza)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Buy Cinque Terre Card online to skip station queues. Card covers unlimited Express train hops + trail access.</p>
+    <p class="seasonal-notes">Late May is optimal — trails open March 14–November 2, weather excellent, crowds manageable before Italian school holidays. Avoid villages between 10am–4pm. Cinque Terre Express runs every ~30 min from Sestri Levante via Levanto.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://card.parconazionale5terre.it/en" target="_blank" rel="noopener">Book →</a><a class="btn btn-link" href="https://cinqueterreriviera.com/cinque-terre-card-guide/" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="day_trip-genoa-caruggi-san-lorenzo-pesto-at-the-source" class="entry " style="--cat-color: #5a4fcf;" data-lat="44.4079517" data-lng="8.9310774" data-category="day_trip" data-name="Genoa — caruggi, San Lorenzo, pesto at the source">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🚆</span> Day trips</div>
+      
+      <div class="dist-chip dist-day">Day trip</div>
+      <div class="drive-chip">1h 6m drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Genoa — caruggi, San Lorenzo, pesto at the source</h3>
+    <p class="blurb">Italy&#39;s most underrated city — the UNESCO-listed medieval caruggi, the black-and-white striped Cattedrale di San Lorenzo (free entry; €5 Treasure Museum holds a relic claimed to be the Holy Grail), and Renzo Piano&#39;s Porto Antico. Where pesto alla Genovese was invented; Cavour 21 still serves it the traditional way, with pasta, green beans, and potatoes in the same bowl.</p>
+    <p class="why"><strong>Why:</strong> Bourdain on No Reservations and Tucci on Searching for Italy both cover it; Lonely Planet treats it as chronically under-visited relative to its cultural weight. The right backup if a beach day blows up on weather.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>Train ~€3–5; lunch ~€20–35pp; total day ~€35–50pp</dd></div>
+      <div><dt>Distance</dt><dd>Day trip (36–50 min by train, ~40 daily departures)</dd></div>
+    </dl>
+    
+    <p class="seasonal-notes">Good half-day or full day. Combine Porto Antico + San Lorenzo + caruggi + traditional pesto lunch. Good option for a day with imperfect beach weather.</p>
+    
+    <div class="actions"><a class="btn btn-link" href="https://discovergenoa.com/one-day-in-genoa/" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="day_trip-levanto-sandy-beach-and-cinque-terre-gateway" class="entry " style="--cat-color: #5a4fcf;" data-lat="44.1698811" data-lng="9.6124008" data-category="day_trip" data-name="Levanto — sandy beach and Cinque Terre gateway">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🚆</span> Day trips</div>
+      
+      <div class="dist-chip dist-day">Day trip</div>
+      <div class="drive-chip">36 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Levanto — sandy beach and Cinque Terre gateway</h3>
+    <p class="blurb">A quieter, genuinely non-touristy Riviera town just north of the Cinque Terre — wide sandy beach (rare for this coast), medieval streets, harbor boat tours, and the trailhead for the scenic hike down to Monterosso al Mare.</p>
+    <p class="why"><strong>Why:</strong> The Rick Steves community and several Liguria guides flag Levanto as the best-kept alternative to the more crowded Cinque Terre villages. Works as a standalone day or as the starting point of the Cinque Terre Express; Rosa dei Venti boat tours leave from the harbor.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>Train ~€5; lunch ~€20–25pp</dd></div>
+      <div><dt>Distance</dt><dd>Day trip (~35 min by train)</dd></div>
+    </dl>
+    
+    <p class="seasonal-notes">Works standalone or as the Cinque Terre Express starting point. Rosa dei Venti boat tours depart from Levanto harbor.</p>
+    
+    <div class="actions"><a class="btn btn-link" href="https://www.cinque-terre.org/en/day-trips" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="day_trip-portofino-via-santa-margherita-ligure" class="entry " style="--cat-color: #5a4fcf;" data-lat="44.3032695" data-lng="9.2095767" data-category="day_trip" data-name="Portofino via Santa Margherita Ligure">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🚆</span> Day trips</div>
+      
+      <div class="dist-chip dist-day">Day trip</div>
+      <div class="drive-chip">38 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Portofino via Santa Margherita Ligure</h3>
+    <p class="blurb">Italy&#39;s most photographed harbor town — but the smart way in is the 22-minute train to Santa Margherita Ligure and the 15-minute boat across, landing directly into the piazzetta with superyachts and pastel facades in front of you instead of crawling in by car.</p>
+    <p class="why"><strong>Why:</strong> Lonely Planet, AFAR, and effectively every Riviera guide treat it as the iconic day trip from this stretch of coast. The boat approach from Santa Margherita is the move that turns it from a parking-garage experience into a proper harbor arrival; the 6km pedestrian path back is the ideal walk.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>Train ~€5; boat ~€10–15 return; aperitivo and lunch €30–60pp</dd></div>
+      <div><dt>Distance</dt><dd>Day trip (22 min train to Santa Margherita Ligure, then 15 min boat to Portofino)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Boats run on schedule from Santa Margherita marina</p>
+    <p class="seasonal-notes">Late May manageable before peak. ~45 trains/day on this line. The 6km pedestrian path between Portofino and Santa Margherita is an excellent walk back.</p>
+    
+    <div class="actions"><a class="btn btn-link" href="https://cinqueterre-travel.com/destination/santa_margherita_ligure/" target="_blank" rel="noopener">Website ↗</a></div>
+  </article></section><section id="cat-restaurant" class="cat-section" style="--cat-color: #2d6a4f;">
+    <h2 class="cat-heading"><span class="icon">🍴</span> Restaurants <span class="cat-count">10</span></h2><article id="restaurant-enoteca-grazia" class="entry " style="--cat-color: #2d6a4f;" data-lat="44.2705974" data-lng="9.3946178" data-category="restaurant" data-name="Enoteca Grazia">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      <div class="sub-chip">regional/wine</div>
+      <div class="dist-chip dist-walk">Walkable</div>
+      <div class="drive-chip">8 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Enoteca Grazia</h3>
+    <p class="blurb">Sestri&#39;s best wine shop — top Ligurian Vermentino and Pigato alongside Italian labels from across the country, ideal for an aperitivo with whites or for picking up bottles to take home.</p>
+    <p class="why"><strong>Why:</strong> Food and Wine Gazette calls it &#39;a treasure of Italian wines with top quality Ligurian selections.&#39; Ask the owner about Vermentino from Colli di Luni and Pigato from Riviera Ligure di Ponente — both pair brilliantly with the seafood-heavy week.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€10–25</dd></div>
+      <div><dt>Distance</dt><dd>Walkable (town center)</dd></div>
+    </dl>
+    
+    <p class="seasonal-notes">Ask the owner about Vermentino from Colli di Luni and Pigato from Riviera Ligure di Ponente — both pair brilliantly with the seafood heavy week ahead.</p>
+    
+    
+  </article><article id="restaurant-osteria-mattana" class="entry " style="--cat-color: #2d6a4f;" data-lat="44.2709833" data-lng="9.3952032" data-category="restaurant" data-name="Osteria Mattana">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      <div class="sub-chip">regional/pesto</div>
+      <div class="dist-chip dist-walk">Walkable</div>
+      <div class="drive-chip">8 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Osteria Mattana</h3>
+    <p class="blurb">A communal-table trattoria where locals actually eat — wood-fired farinata, trofie al pesto, grilled anchovies, stuffed vegetables, homemade desserts at prices that feel like a different decade. No reservations and shared seating are the point.</p>
+    <p class="why"><strong>Why:</strong> Multiple guides cite it as the most authentically Ligurian dining experience in Sestri: affordable, unstuffy, real. The €30 trattoria with the story rather than the €80 table with the credential. Go at noon or after 2pm to skip the queue.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€20–30</dd></div>
+      <div><dt>Distance</dt><dd>Walkable (town center)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> No reservations taken; queue if needed. Go at 12pm or after 2pm to avoid peak.</p>
+    <p class="seasonal-notes">Great counterpoint to the more formal dinner options. Go early or late to skip the queue.</p>
+    
+    <div class="actions"><a class="btn btn-link" href="https://www.tripadvisor.com/Restaurant_Review-g194917-d1467997-Reviews-Osteria_Mattana-Sestri_Levante_Italian_Riviera_Liguria.html" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="restaurant-panificio-tosi" class="entry " style="--cat-color: #2d6a4f;" data-lat="44.2704383" data-lng="9.3937631" data-category="restaurant" data-name="Panificio Tosi">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      <div class="sub-chip">focaccia</div>
+      <div class="dist-chip dist-walk">Walkable</div>
+      <div class="drive-chip">5 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Panificio Tosi</h3>
+    <p class="blurb">Sestri&#39;s bakery institution on Via XXV Aprile — focaccia genovese (salt and olive oil), focaccia al formaggio di Recco, farinata, sweet focaccia dolce — which together make the best cheap breakfast or snack in town.</p>
+    <p class="why"><strong>Why:</strong> Food and Wine Gazette feature; multiple local sources cite it as the daily go-to. Hours run 7–13h and 16–20h, closed Wednesday and Sunday afternoons; go at opening for the freshest focaccia.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€3–8</dd></div>
+      <div><dt>Distance</dt><dd>Walkable (Via XXV Aprile 128–132)</dd></div>
+    </dl>
+    
+    <p class="seasonal-notes">Hours: 7–13h and 16–20h; closed Wednesday and Sunday afternoons. Go at opening for freshest focaccia.</p>
+    
+    <div class="actions"><a class="btn btn-link" href="https://www.yelp.com/biz/panificio-tosi-sestri-levante" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="restaurant-polpo-mario" class="entry " style="--cat-color: #2d6a4f;" data-lat="44.2701967" data-lng="9.3937175" data-category="restaurant" data-name="Polpo Mario">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      <div class="sub-chip">seafood</div>
+      <div class="dist-chip dist-walk">Walkable</div>
+      <div class="drive-chip">5 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Polpo Mario</h3>
+    <p class="blurb">A high-volume neighborhood seafood spot near Baia del Silenzio where spaghetti alle vongole and octopus preparations anchor the menu — busy, honest, reliably fresh, no pretension.</p>
+    <p class="why"><strong>Why:</strong> 4.3/5 across 1,100+ TripAdvisor reviews; consistently recommended by local guides for seafood quality. Lunchtime fills fast — go early or book.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€30–45</dd></div>
+      <div><dt>Distance</dt><dd>Walkable (Via XXV Aprile 163)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> +39 0185 480203</p>
+    <p class="seasonal-notes">Popular for lunch; go early or book ahead.</p>
+    
+    <div class="actions"><a class="btn btn-link" href="http://polpomario.com" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="restaurant-ristorante-portobello" class="entry " style="--cat-color: #2d6a4f;" data-lat="44.2697502" data-lng="9.3945026" data-category="restaurant" data-name="Ristorante Portobello">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      <div class="sub-chip">pesto/seafood</div>
+      <div class="dist-chip dist-walk">Walkable</div>
+      <div class="drive-chip">5 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Ristorante Portobello</h3>
+    <p class="blurb">Terrace tables literally on the sand at Baia del Silenzio — trofie della tradizione with pesto genovese (€28) and fresh seafood, in one of the most beautiful dining settings on the Italian Riviera.</p>
+    <p class="why"><strong>Why:</strong> 4.4/5 across 1,548 reviews; iconic for the Baia del Silenzio beachfront position and frequently cited by Ligurian food writers for the setting. The price premium is real — the setting earns it.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€45–65</dd></div>
+      <div><dt>Distance</dt><dd>Walkable (Baia del Silenzio)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Essential for beach and terrace tables — book at least 1 week ahead even in late May</p>
+    <p class="seasonal-notes">Price premium is real; the setting earns it.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="http://ristoranteportobello.com/en/home/" target="_blank" rel="noopener">Book →</a></div>
+  </article><article id="restaurant-balin" class="entry " style="--cat-color: #2d6a4f;" data-lat="44.270884" data-lng="9.393796" data-category="restaurant" data-name="Balin">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      <div class="sub-chip">seafood</div>
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">4 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Balin</h3>
+    <p class="blurb">An intimate seafront room and a small veranda where the chef works market-fresh Ligurian fish with occasional Japanese inflections — Sestri Levante&#39;s most acclaimed table, listed in the 2026 Michelin Guide Italia.</p>
+    <p class="why"><strong>Why:</strong> 2026 Michelin Guide Italia listing; Food and Wine Gazette feature; consistently the highest-rated creative seafood in town. Limited tables — book this first, before any other reservation, even in shoulder season.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€50–80 estimated</dd></div>
+      <div><dt>Distance</dt><dd>Short drive or taxi (Viale Rimembranza)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Limited tables — book well in advance; +39 349 947 2695</p>
+    <p class="seasonal-notes">The standout dinner for a special night. Book this first before any other reservation — fills fast even in shoulder season.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://balin.superbexperience.com/" target="_blank" rel="noopener">Book →</a></div>
+  </article><article id="restaurant-focacceria-manuelina-recco" class="entry " style="--cat-color: #2d6a4f;" data-lat="44.3689421" data-lng="9.150610000000002" data-category="restaurant" data-name="Focacceria Manuelina (Recco)">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      <div class="sub-chip">focaccia</div>
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">24 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Focacceria Manuelina (Recco)</h3>
+    <p class="blurb">The 1885 originator of focaccia di Recco — paper-thin dough, molten stracchino, blistered straight from the oven — now in its fourth generation. The PGI rule says only four towns can call it authentic, and Manuelina is the place that made it famous.</p>
+    <p class="why"><strong>Why:</strong> Gambero Rosso, Italy Segreta, and La Cucina Italiana all treat it as the standard-bearer for the dish. Panificio Moltedo dal 1874 is the Gambero Rosso–approved alternative if Manuelina is booked.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€10–25 (bakery counter cheaper; seated restaurant more)</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (~20–25 min, Recco)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Book ahead for restaurant seating; Via Roma 296, Recco. Gambero Rosso alternative: Panificio Moltedo dal 1874, Via XX Settembre 2.</p>
+    <p class="seasonal-notes">Best eaten hot from the oven. Pair with a Camogli stop on the same road.</p>
+    
+    <div class="actions"><a class="btn btn-link" href="https://www.gamberorossointernational.com/news/where-to-buy-the-best-focaccia-di-recco/" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="restaurant-pesce-balla" class="entry " style="--cat-color: #2d6a4f;" data-lat="44.2697029" data-lng="9.3917652" data-category="restaurant" data-name="Pesce Balla">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      <div class="sub-chip">seafood</div>
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">5 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Pesce Balla</h3>
+    <p class="blurb">A market-driven seafood room where the day&#39;s menu is dictated by what the owner-chef finds at the morning fish auction — straightforward Ligurian cooking that lets the ingredients speak.</p>
+    <p class="why"><strong>Why:</strong> 4.6/5 across 410 reviews; sestrilevanteligure.com recommendation; the ingredient-sourcing obsession is what every food writer keeps citing. Menu changes daily — call ahead to ask what&#39;s running.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€30–45</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (Via Pilade Queirolo)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> +39 0185 177 2040</p>
+    <p class="seasonal-notes">Menu changes daily with the market; call ahead to ask what&#39;s running.</p>
+    
+    <div class="actions"><a class="btn btn-link" href="http://pesceballa.it" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="restaurant-ristorante-dei-castelli" class="entry " style="--cat-color: #2d6a4f;" data-lat="44.26904940000001" data-lng="9.3889321" data-category="restaurant" data-name="Ristorante dei Castelli">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      <div class="sub-chip">seafood</div>
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">6 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Ristorante dei Castelli</h3>
+    <p class="blurb">The dining room at Hotel dei Castelli on the Sestri peninsula — fresh shellfish, daily-caught seafood, and panoramic views over both bays from one of the most scenic terraces in town.</p>
+    <p class="why"><strong>Why:</strong> 4.5/5 across 278 reviews; cited for the rare combination of serious seafood and an unmatched view. Peninsula position means actual sunset from the terrace, which is the point.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€40–60</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (Via Penisola Levante 26)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Essential; +39 0185 456087</p>
+    <p class="seasonal-notes">Good for a romantic dinner; peninsula position means sunset views from the terrace.</p>
+    
+    <div class="actions"><a class="btn btn-link" href="http://hoteldeicastelli.it" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="restaurant-trattoria-antico-tannino" class="entry " style="--cat-color: #2d6a4f;" data-lat="44.2728356" data-lng="9.4093912" data-category="restaurant" data-name="Trattoria Antico Tannino">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      <div class="sub-chip">regional</div>
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">3 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Trattoria Antico Tannino</h3>
+    <p class="blurb">A quietly excellent trattoria on Via Nazionale with an open kitchen — pansotti alla crema di noci, trofie al pesto with green beans and potatoes, mushroom and truffle dishes — backed by 120-plus carefully chosen Italian wine labels.</p>
+    <p class="why"><strong>Why:</strong> TripAdvisor&#39;s #1-ranked restaurant in Sestri Levante in 2026 (799 reviews, 4.5/5). Strong Ligurian white wine list — Vermentino and Pigato — which is exactly what the rest of the trip is calibrated around.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€35–50</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (Via Nazionale 331)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Reservations recommended; anticotannino.it</p>
+    <p class="seasonal-notes">Excellent Ligurian white wine list (Vermentino, Pigato). Good for a serious but not stuffy dinner.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.anticotannino.it/en/the-restaurant/" target="_blank" rel="noopener">Book →</a></div>
+  </article></section><section id="cat-golf" class="cat-section" style="--cat-color: #3d7a3d;">
+    <h2 class="cat-heading"><span class="icon">⛳</span> Golf <span class="cat-count">3</span></h2><article id="golf-golf-club-rapallo" class="entry " style="--cat-color: #3d7a3d;" data-lat="44.3524705" data-lng="9.214035899999999" data-category="golf" data-name="Golf Club Rapallo">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">⛳</span> Golf</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">21 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Golf Club Rapallo</h3>
+    <p class="blurb">A 1931 championship 18-hole layout in the Santa Margherita hills with views toward the Portofino peninsula — 90-plus years of history and the closest serious course to Sestri Levante.</p>
+    <p class="why"><strong>Why:</strong> LeadingCourses and GolfPass both cite it as Liguria&#39;s most scenic 18-hole layout. The clear default — closest, most scenic, historically significant — but closed Tuesdays except public holidays, which is the constraint that drives every other decision.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€70 weekday / €85 weekday afternoon / €115 weekend (foreign visitor rates, 18 holes)</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (~25 min, ~17 km to Rapallo)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Book via ChronoGolf. +39 0185 261777; segreteria@golfetennisrapallo.it. Handicap certificate from home club advisable.</p>
+    <p class="seasonal-notes">CLOSED TUESDAYS (except public holidays). Reception Mon–Fri 8:30–5pm, Sat–Sun 8–5pm. Book early — late May weekends fill fast.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.chronogolf.it/club/golf-club-rapallo" target="_blank" rel="noopener">Book →</a><a class="btn btn-link" href="https://www.golfetennisrapallo.it/en/rapallo-golf-and-tennis-club-services-and-rates.php" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="golf-golf-club-garlenda" class="entry " style="--cat-color: #3d7a3d;" data-lat="44.0345158" data-lng="8.1127962" data-category="golf" data-name="Golf Club Garlenda">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">⛳</span> Golf</div>
+      
+      <div class="dist-chip dist-day">Day trip</div>
+      <div class="drive-chip">2h 11m drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Golf Club Garlenda</h3>
+    <p class="blurb">The only Ligurian course to host the Italian Open (1971) — an 18-hole par-72 John Harris layout in the hills above Albenga, with the strongest green-fee infrastructure in the region. The longer drive is the trade for the most storied track in Liguria.</p>
+    <p class="why"><strong>Why:</strong> LeadingCourses, GolfPass, and the European Tour hosting history all align; the only Liguria course specifically positioned for green-fee guests. Best justified if combining with the western Riviera (Albenga, olive country) into a longer day.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€90–110 high season (May–July); golf cart €50 extra; electric trolley €20</dd></div>
+      <div><dt>Distance</dt><dd>Day trip (~1.5 hr drive west toward Albenga/Savona)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> +39 0182580012</p>
+    <p class="seasonal-notes">High season pricing from May 6. Driving range available. La Meridiana resort hotel adjacent. Best justified if combining with western Riviera (Albenga, olive country).</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.garlendagolf.it/prices/" target="_blank" rel="noopener">Book →</a><a class="btn btn-link" href="https://www.garlendagolf.it/" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="golf-golf-club-genova-st-anna" class="entry " style="--cat-color: #3d7a3d;" data-lat="44.3861809" data-lng="8.638971699999999" data-category="golf" data-name="Golf Club Genova St. Anna">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">⛳</span> Golf</div>
+      
+      <div class="dist-chip dist-day">Day trip</div>
+      <div class="drive-chip">1h 19m drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Golf Club Genova St. Anna</h3>
+    <p class="blurb">An 18-hole club founded in 1931 in Cogoleto, set in coastal hills above the Ligurian Sea — open seven days a week to visitors with advance booking, and the most affordable serious option in the region.</p>
+    <p class="why"><strong>Why:</strong> LeadingCourses ranks it among Liguria&#39;s top; GolfPass agrees on conditions. The fallback if a Tuesday lands on the preferred golf day, since Rapallo is closed and St. Anna isn&#39;t. Handicap certificate from a home club is required.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€54–64 weekday; higher on weekends</dd></div>
+      <div><dt>Distance</dt><dd>Day trip (~50 min drive toward Genoa, exit Cogoleto/Lerca)</dd></div>
+    </dl>
+    <p class="booking-notes"><strong>Booking:</strong> Advance booking essential; handicap certificate from home club required. info@santannagolf.com; +39 010 9135322</p>
+    <p class="seasonal-notes">Open 7 days/week to visitors. Promotional 2x1 weekday offers in some months — worth asking when booking.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.santannagolf.com/contatti/" target="_blank" rel="noopener">Book →</a><a class="btn btn-link" href="https://www.santannagolf.com/" target="_blank" rel="noopener">Website ↗</a></div>
+  </article></section>
+    </main>
+  </div>
+</div>
+<script>
+const CATEGORY_META = {"wine_tasting":{"label":"Wine tastings","icon":"🍷","color":"#8e1a3a"},"vermouth_tour":{"label":"Vermouth tours","icon":"🥃","color":"#a05a2c"},"aperitivo_bar":{"label":"Aperitivo bars","icon":"🍸","color":"#c14d2c"},"restaurant":{"label":"Restaurants","icon":"🍴","color":"#2d6a4f"},"golf":{"label":"Golf","icon":"⛳","color":"#3d7a3d"},"beach":{"label":"Beaches","icon":"🏖","color":"#0077b6"},"day_trip":{"label":"Day trips","icon":"🚆","color":"#5a4fcf"},"duomo":{"label":"Duomo","icon":"⛪","color":"#6b4423"},"last_supper":{"label":"Last Supper","icon":"🎨","color":"#7a2c8a"},"bar":{"label":"Bars","icon":"🍸","color":"#c14d2c"},"canal":{"label":"Navigli","icon":"🛶","color":"#1d7c8c"},"shopping":{"label":"Shopping","icon":"🛍","color":"#b8860b"}};
+
+// Build a custom-styled SVG pin as an HTMLElement for AdvancedMarkerElement.
+// AdvancedMarkerElement places the bottom-center of the content at the geo
+// position; the SVG path's pin tip sits ~2px above bottom-center, which lands
+// the tip on the location.
+function buildPinContent(emoji, color, large = false) {
+  const w = large ? 44 : 40;
+  const h = large ? 56 : 52;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 52" width="${w}" height="${h}">
+    <path d="M20 2 C10 2 2 10 2 20 c0 12 18 30 18 30 s18-18 18-30 c0-10-8-18-18-18z" fill="${color}" stroke="white" stroke-width="2"/>
+    <circle cx="20" cy="20" r="11" fill="white"/>
+    <text x="20" y="26" font-size="14" text-anchor="middle">${emoji}</text>
+  </svg>`;
+  const wrapper = document.createElement("div");
+  wrapper.style.cursor = "pointer";
+  wrapper.innerHTML = svg;
+  return wrapper;
+}
+
+async function initMap() {
+  // Load core map + marker libraries dynamically — required pattern when
+  // loading=async is set on the script tag.
+  const [{ Map: GMap, InfoWindow }, { AdvancedMarkerElement }] = await Promise.all([
+    google.maps.importLibrary("maps"),
+    google.maps.importLibrary("marker"),
+  ]);
+
+  const map = new GMap(document.getElementById("map"), {
+    center: { lat: 44.2759155, lng: 9.409031299999999 },
+    zoom: 10,
+    // mapId is required for AdvancedMarkerElement. DEMO_MAP_ID is Google's
+    // public default for development use; swap for a Cloud-configured Map ID
+    // if custom styling is needed later.
+    mapId: "DEMO_MAP_ID",
+    mapTypeControl: true,
+    streetViewControl: false,
+    fullscreenControl: true,
+  });
+
+  new AdvancedMarkerElement({
+    map,
+    position: { lat: 44.2759155, lng: 9.409031299999999 },
+    title: "Via Villa Ragone 5, Sestri Levante, Liguria 16039",
+    content: buildPinContent("🏠", "#1c1917", true),
+    zIndex: 1000,
+  });
+
+  const bounds = new google.maps.LatLngBounds();
+  bounds.extend({ lat: 44.2759155, lng: 9.409031299999999 });
+
+  const infoWindow = new InfoWindow();
+
+  // Group entries by lat/lng so co-located cards (Cantina Contratto cross-listing)
+  // share a single marker with both cards in the info window.
+  const byCoord = new Map();
+  document.querySelectorAll(".entry").forEach((el) => {
+    const lat = parseFloat(el.dataset.lat);
+    const lng = parseFloat(el.dataset.lng);
+    if (!lat || !lng) return;
+    const key = lat.toFixed(5) + "," + lng.toFixed(5);
+    if (!byCoord.has(key)) byCoord.set(key, []);
+    byCoord.get(key).push(el);
+  });
+
+  byCoord.forEach((entries) => {
+    const first = entries[0];
+    const lat = parseFloat(first.dataset.lat);
+    const lng = parseFloat(first.dataset.lng);
+    const cat = first.dataset.category;
+    const meta = CATEGORY_META[cat];
+
+    const marker = new AdvancedMarkerElement({
+      map,
+      position: { lat, lng },
+      title: first.dataset.name,
+      content: buildPinContent(meta.icon, meta.color),
+      gmpClickable: true,
+    });
+    bounds.extend({ lat, lng });
+
+    marker.addEventListener("gmp-click", () => {
+      const cards = entries.map((el) => {
+        const name = el.dataset.name;
+        const c = el.dataset.category;
+        const m = CATEGORY_META[c];
+        const blurb = el.querySelector(".blurb")?.textContent ?? "";
+        const distChip = el.querySelector(".dist-chip")?.textContent ?? "";
+        const drive = el.querySelector(".drive-chip")?.textContent ?? "";
+        const id = el.id;
+        return `<div style="margin-bottom:10px">
+          <div class="iw-name">${name}</div>
+          <div class="iw-cat">${m.icon} ${m.label} · ${distChip}${drive ? " · " + drive : ""}</div>
+          <div class="iw-blurb">${blurb}</div>
+          <a class="iw-link" href="#${id}">Read full entry ↓</a>
+        </div>`;
+      }).join("");
+      infoWindow.setContent('<div>' + cards + '</div>');
+      infoWindow.open({ map, anchor: marker });
+    });
+  });
+
+  if (!bounds.isEmpty()) map.fitBounds(bounds, 60);
+}
+window.initMap = initMap;
+</script>
+<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBF8yw8XDGj4rtg1EMxkbEfN-Jp4ZJX8c0&callback=initMap&loading=async&v=weekly"></script>
+</body>
+</html>

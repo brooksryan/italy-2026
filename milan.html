@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Milan · June 3–5, 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --bg: #faf7f2;
+  --paper: #ffffff;
+  --ink: #1c1917;
+  --ink-soft: #57534e;
+  --border: #e7e5e4;
+  --accent: #8e1a3a;
+  --warn-bg: #fef3c7;
+  --warn-ink: #78350f;
+  --crit-bg: #fee2e2;
+  --crit-ink: #991b1b;
+  --high-bg: #ffedd5;
+  --high-ink: #9a3412;
+  --med-bg: #fef9c3;
+  --med-ink: #854d0e;
+  --low-bg: #f5f5f4;
+  --low-ink: #44403c;
+  --ok-bg: #dcfce7;
+  --ok-ink: #166534;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 16px;
+}
+a { color: var(--accent); }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 24px; }
+header.page-head {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+}
+header.page-head h1 {
+  font-family: Georgia, "New York", serif;
+  font-weight: 600;
+  margin: 0 0 8px;
+  font-size: 2.4rem;
+  letter-spacing: -0.01em;
+}
+header.page-head .sub {
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+header.page-head .lodging {
+  margin-top: 12px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .toc { position: static !important; }
+}
+
+/* TOC */
+.toc {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 0.92rem;
+}
+.toc h2 { margin: 0 0 12px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+.toc-cat { margin-bottom: 10px; }
+.toc-cat summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 6px 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-left: 3px solid var(--cat-color);
+  padding-left: 8px;
+}
+.toc-cat summary::-webkit-details-marker { display: none; }
+.toc-cat .icon { font-size: 1rem; }
+.toc-cat .count { margin-left: auto; color: var(--ink-soft); font-weight: 400; font-size: 0.82rem; }
+.toc-cat ul { list-style: none; padding: 4px 0 8px 12px; margin: 0; }
+.toc-cat li { padding: 3px 0; display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.toc-cat li a { color: var(--ink); text-decoration: none; flex: 1; }
+.toc-cat li a:hover { color: var(--accent); text-decoration: underline; }
+.dist-tag {
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.dist-walk { background: #d1fae5; color: #065f46; }
+.dist-short { background: #fef9c3; color: #854d0e; }
+.dist-day { background: #ddd6fe; color: #4c1d95; }
+.dist-unknown { background: var(--low-bg); color: var(--low-ink); }
+
+/* Map */
+#map {
+  width: 100%;
+  height: 520px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+.map-legend {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+}
+.map-legend .leg-item {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.85rem;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+/* Urgent banners */
+.urgent-section {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+.urgent-section h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.urgent-row {
+  display: flex; gap: 12px;
+  padding: 10px 12px; border-radius: 8px;
+  margin-bottom: 6px;
+  align-items: flex-start;
+}
+.urgent-row.urg-critical { background: var(--crit-bg); color: var(--crit-ink); }
+.urgent-row.urg-high { background: var(--high-bg); color: var(--high-ink); }
+.urgent-row.urg-medium { background: var(--med-bg); color: var(--med-ink); }
+.urgent-row.urg-low { background: var(--low-bg); color: var(--low-ink); }
+.urgent-pill {
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  background: rgba(255,255,255,0.55);
+  border-radius: 4px;
+  flex: 0 0 auto;
+  text-transform: uppercase;
+}
+.urgent-body { flex: 1; }
+.urgent-name { font-weight: 600; margin-right: 8px; color: inherit; }
+.urgent-note { font-size: 0.92rem; }
+
+/* Scout notes (Liguria) */
+.scout-notes {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+}
+.scout-notes h2 { margin: 0 0 10px; font-size: 1.05rem; }
+.scout-notes ul { margin: 0; padding-left: 20px; }
+.scout-notes li { margin-bottom: 8px; }
+
+/* Category sections */
+.cat-section { margin-top: 32px; }
+.cat-heading {
+  font-family: Georgia, "New York", serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 2px solid var(--cat-color);
+  padding-bottom: 6px;
+  margin-bottom: 16px;
+}
+.cat-heading .icon { font-size: 1.3rem; }
+.cat-count {
+  font-size: 0.78rem; font-weight: 400;
+  color: var(--ink-soft);
+  margin-left: auto;
+}
+
+/* Entry cards */
+.entry {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--cat-color);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  scroll-margin-top: 16px;
+}
+.entry.skip { opacity: 0.6; }
+.skip-banner {
+  background: var(--low-bg);
+  color: var(--low-ink);
+  font-size: 0.82rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.entry-head {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  margin-bottom: 8px;
+}
+.cat-chip, .sub-chip, .dist-chip, .drive-chip, .booking-chip {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.cat-chip { background: var(--cat-color); color: white; font-weight: 500; }
+.sub-chip { background: var(--low-bg); color: var(--low-ink); font-style: italic; }
+.dist-chip.dist-walk { background: #d1fae5; color: #065f46; }
+.dist-chip.dist-short { background: #fef9c3; color: #854d0e; }
+.dist-chip.dist-day { background: #ddd6fe; color: #4c1d95; }
+.dist-chip.dist-unknown { background: var(--low-bg); color: var(--low-ink); }
+.drive-chip { background: #e0f2fe; color: #075985; }
+.booking-chip.booking-required { background: var(--high-bg); color: var(--high-ink); font-weight: 500; }
+.booking-chip.walk-in { background: var(--ok-bg); color: var(--ok-ink); }
+.entry-name {
+  margin: 6px 0 8px;
+  font-family: Georgia, "New York", serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.blurb { margin: 0 0 10px; }
+.why { margin: 0 0 12px; color: var(--ink-soft); font-size: 0.95rem; }
+.why strong { color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px;
+  margin: 10px 0;
+  font-size: 0.9rem;
+}
+.meta-grid div { border-top: 1px solid var(--border); padding-top: 5px; }
+.meta-grid dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); margin: 0; }
+.meta-grid dd { margin: 0; font-weight: 500; }
+.booking-notes {
+  background: var(--low-bg);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.88rem;
+  margin: 10px 0;
+}
+.booking-notes.urgent { background: var(--crit-bg); color: var(--crit-ink); }
+.urgent-notes {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.88rem;
+  margin: 10px 0;
+}
+.seasonal-notes {
+  background: #f0f9ff;
+  color: #075985;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  margin: 10px 0;
+}
+.bar-recs {
+  background: var(--low-bg);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-size: 0.92rem;
+}
+.bar-recs summary { cursor: pointer; font-weight: 500; }
+.bar-recs ul { margin: 8px 0 0; padding-left: 20px; }
+.bar-recs li { margin-bottom: 4px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn {
+  text-decoration: none;
+  font-size: 0.88rem;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+  display: inline-block;
+}
+.btn-book { background: var(--cat-color); color: white; }
+.btn-book-backup { background: #94a3b8; color: white; }
+.btn-link { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+
+/* Itinerary suggestion (Milan) */
+.itinerary {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-top: 32px;
+}
+.itinerary h2 {
+  font-family: Georgia, serif;
+  margin: 0 0 12px;
+  font-size: 1.4rem;
+}
+.itinerary .day { margin-bottom: 14px; }
+.itinerary .day-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+/* Info window */
+.gm-style-iw .iw-name { font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; }
+.gm-style-iw .iw-cat { font-size: 0.78rem; color: #57534e; margin-bottom: 6px; }
+.gm-style-iw .iw-blurb { font-size: 0.88rem; line-height: 1.4; margin-bottom: 8px; max-width: 320px; }
+.gm-style-iw .iw-link { font-size: 0.85rem; color: var(--accent); text-decoration: none; font-weight: 500; }
+.gm-style-iw .iw-link:hover { text-decoration: underline; }
+
+/* Print */
+@media print {
+  .toc { position: static; max-height: none; }
+  #map { height: 380px; page-break-inside: avoid; }
+  .entry { page-break-inside: avoid; box-shadow: none; }
+  .layout { grid-template-columns: 220px 1fr; }
+  body { font-size: 11pt; background: white; }
+  .actions { display: none; }
+  a { color: var(--ink); text-decoration: none; }
+  a[href]:after { content: " (" attr(href) ")"; font-size: 9pt; color: #888; word-break: break-all; }
+  .bar-recs { display: block; }
+  .bar-recs summary { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page-head">
+    <h1>Milan</h1>
+    <p class="sub">June 3–5, 2026 · 13 entries across sights, bars, splurge dining, and shopping</p>
+    <p class="lodging">🏠 Lodging: Mazzini Suites, Piazza Giuseppe Missori 2, 20123 Milano</p>
+  </header>
+
+  <section class="urgent-section">
+        <h2>Act this week — booking deadlines</h2>
+        <div class="urgent-row urg-critical">
+              <div class="urgent-pill">URGENT</div>
+              <div class="urgent-body">
+                <div class="urgent-name">Last Supper tickets</div>
+                <div class="urgent-note"><strong>SOLD OUT — standard May–Aug 2026 tickets went on sale March 24 and are gone as of May 9</strong><br>Book Viator guided tour today as guaranteed fallback; monitor cenacolovinciano.vivaticket.it every Wednesday at noon for weekly drops<br>Viator backup: <a href="https://www.viator.com/tours/Milan/Skip-the-Line-Small-Group-Milan-Walking-Tour-with-da-Vincis-The-Last-Supper-Tickets/d512-3731DAVINCI" target="_blank" rel="noopener">https://www.viator.com/tours/Milan/Skip-the-Line-Small-Group-Milan-Walking-Tour-with-da-Vincis-The-Last-Supper-Tickets/d512-3731DAVINCI</a><br>Official: <a href="https://cenacolovinciano.vivaticket.it/" target="_blank" rel="noopener">https://cenacolovinciano.vivaticket.it/</a><br>Phone: +39 02 92800360</div>
+              </div>
+            </div><div class="urgent-row urg-critical">
+              <div class="urgent-pill">URGENT</div>
+              <div class="urgent-body">
+                <div class="urgent-name">Splurge dinner reservation</div>
+                <div class="urgent-note"><strong>Must book this week — both Seta and Bartolini book 4–8+ weeks out</strong><br>Email or call today</div>
+              </div>
+            </div>
+      </section>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Table of contents"><h2>On this page</h2><details open class="toc-cat" style="--cat-color: #6b4423;"><summary><span class="icon">⛪</span> Duomo <span class="count">1</span></summary><ul><li><a href="#duomo-duomo-di-milano">Duomo di Milano</a> <span class="dist-tag dist-walk">Walkable</span></li></ul></details><details open class="toc-cat" style="--cat-color: #7a2c8a;"><summary><span class="icon">🎨</span> Last Supper <span class="count">1</span></summary><ul><li><a href="#last_supper-cenacolo-vinciano-leonardo-s-last-supper">Cenacolo Vinciano — Leonardo&#39;s Last Supper</a> <span class="dist-tag dist-short">Short drive</span></li></ul></details><details open class="toc-cat" style="--cat-color: #1d7c8c;"><summary><span class="icon">🛶</span> Navigli <span class="count">1</span></summary><ul><li><a href="#canal-naviglio-grande-aperitivo-strip">Naviglio Grande Aperitivo Strip</a> <span class="dist-tag dist-short">Short drive</span></li></ul></details><details open class="toc-cat" style="--cat-color: #c14d2c;"><summary><span class="icon">🍸</span> Bars <span class="count">1</span></summary><ul><li><a href="#bar-camparino-in-galleria">Camparino in Galleria</a> <span class="dist-tag dist-walk">Walkable</span></li></ul></details><details open class="toc-cat" style="--cat-color: #2d6a4f;"><summary><span class="icon">🍴</span> Restaurants <span class="count">3</span></summary><ul><li><a href="#restaurant-seta-by-antonio-guida">Seta by Antonio Guida</a> <span class="dist-tag dist-walk">Walkable</span></li><li><a href="#restaurant-enrico-bartolini-al-mudec">Enrico Bartolini al Mudec</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#restaurant-il-luogo-di-aimo-e-nadia">Il Luogo di Aimo e Nadia</a> <span class="dist-tag dist-short">Short drive</span></li></ul></details><details open class="toc-cat" style="--cat-color: #b8860b;"><summary><span class="icon">🛍</span> Shopping <span class="count">6</span></summary><ul><li><a href="#shopping-cavalli-e-nastri">Cavalli e Nastri</a> <span class="dist-tag dist-walk">Walkable</span></li><li><a href="#shopping-cos-corso-venezia-5">COS — Corso Venezia 5</a> <span class="dist-tag dist-walk">Walkable</span></li><li><a href="#shopping-urzi-brera">Urzí Brera</a> <span class="dist-tag dist-walk">Walkable</span></li><li><a href="#shopping-bivio-navigli">Bivio Navigli</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#shopping-corso-buenos-aires">Corso Buenos Aires</a> <span class="dist-tag dist-short">Short drive</span></li><li><a href="#shopping-mercatone-dell-antiquariato-sul-naviglio-grande">Mercatone dell&#39;Antiquariato sul Naviglio Grande</a> <span class="dist-tag dist-short">Short drive</span></li></ul></details></nav>
+    <main>
+      <div class="map-legend">
+    <span class="leg-item"><span style="font-size:1.05em">🏠</span> Lodging</span>
+    <span class="leg-item" style="border-color: #6b4423"><span style="font-size:1.05em">⛪</span> Duomo</span><span class="leg-item" style="border-color: #7a2c8a"><span style="font-size:1.05em">🎨</span> Last Supper</span><span class="leg-item" style="border-color: #1d7c8c"><span style="font-size:1.05em">🛶</span> Navigli</span><span class="leg-item" style="border-color: #c14d2c"><span style="font-size:1.05em">🍸</span> Bars</span><span class="leg-item" style="border-color: #2d6a4f"><span style="font-size:1.05em">🍴</span> Restaurants</span><span class="leg-item" style="border-color: #b8860b"><span style="font-size:1.05em">🛍</span> Shopping</span>
+  </div>
+      <div id="map"></div>
+      <section id="cat-duomo" class="cat-section" style="--cat-color: #6b4423;">
+    <h2 class="cat-heading"><span class="icon">⛪</span> Duomo <span class="cat-count">1</span></h2><article id="duomo-duomo-di-milano" class="entry " style="--cat-color: #6b4423;" data-lat="45.463704" data-lng="9.1913185" data-category="duomo" data-name="Duomo di Milano">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">⛪</span> Duomo</div>
+      
+      <div class="dist-chip dist-walk">Walkable</div>
+      <div class="drive-chip">10 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Duomo di Milano</h3>
+    <p class="blurb">Five centuries of construction, 135 spires, and a rooftop walk among marble saints with the Alps visible on a clear day — Milan&#39;s Gothic cathedral is the foundational experience that almost every other Milan recommendation defines itself against.</p>
+    <p class="why"><strong>Why:</strong> Lonely Planet, Stanley Tucci, and effectively every quality travel source treat the rooftop as non-negotiable. Book the lift-ticket combo in advance — it sells out three to seven days ahead from April through October, and the central terrace still costs ~50 extra steps even with the lift.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€26 (Cathedral + Rooftop by lift combo); €22 by stairs; Treasury adds ~€3</dd></div>
+      <div><dt>Distance</dt><dd>Walkable (~18-min walk from Piazza Missori)</dd></div>
+    </dl>
+    
+    <p class="urgent-notes">Book the Combo Lift ticket in advance — rooftop sells out 3–7 days ahead April–October. Even with a lift ticket, expect ~50 additional steps to the central terrace. Hours: 9am–7pm daily, last entry 6:10pm. Budget 2–3 hours for rooftop + interior.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.duomomilano.it/en/" target="_blank" rel="noopener">Book →</a></div>
+  </article></section><section id="cat-last_supper" class="cat-section" style="--cat-color: #7a2c8a;">
+    <h2 class="cat-heading"><span class="icon">🎨</span> Last Supper <span class="cat-count">1</span></h2><article id="last_supper-cenacolo-vinciano-leonardo-s-last-supper" class="entry " style="--cat-color: #7a2c8a;" data-lat="45.4663336" data-lng="9.1708321" data-category="last_supper" data-name="Cenacolo Vinciano — Leonardo&#39;s Last Supper">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🎨</span> Last Supper</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">15 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Cenacolo Vinciano — Leonardo&#39;s Last Supper</h3>
+    <p class="blurb">Leonardo&#39;s mural in the refectory of Santa Maria delle Grazie, seen in strictly timed 15-minute windows for groups of 40 — a format that makes one of the defining works of Western art surprisingly intimate for something this famous.</p>
+    <p class="why"><strong>Why:</strong> The mandatory reservation system is the reason it isn&#39;t a scrum, and the reason booking is brutal. Standard May–August 2026 tickets went on sale March 24 and are already gone — Viator backup is the insurance, weekly Wednesday-noon drops are the long shot. Photo ID required at the door 30 minutes early or admission is forfeit.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€15 direct (official); ~€110–130 via Viator guided tour (backup)</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (~3.5 km, ~10 min by taxi)</dd></div>
+    </dl>
+    
+    <p class="urgent-notes">⚠️ IMMEDIATE ACTION REQUIRED. Standard tickets sold out. Museum closed Mondays — June 3 (Wed), 4 (Thu), 5 (Fri) are all valid days. Every visitor including children must hold a reservation. Non-refundable, non-transferable. Arrive 30 min early with photo ID or forfeit admission. Phone: +39 02 92800360 (call center, up to 9 tickets). Book a Viator tour today as insurance while monitoring for Wednesday noon drops.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://cenacolovinciano.vivaticket.it/" target="_blank" rel="noopener">Book →</a><a class="btn btn-book btn-book-backup" href="https://www.viator.com/tours/Milan/Skip-the-Line-Small-Group-Milan-Walking-Tour-with-da-Vincis-The-Last-Supper-Tickets/d512-3731DAVINCI" target="_blank" rel="noopener">Backup tour →</a><a class="btn btn-link" href="https://cenacolovinciano.org/en/" target="_blank" rel="noopener">Website ↗</a></div>
+  </article></section><section id="cat-canal" class="cat-section" style="--cat-color: #1d7c8c;">
+    <h2 class="cat-heading"><span class="icon">🛶</span> Navigli <span class="cat-count">1</span></h2><article id="canal-naviglio-grande-aperitivo-strip" class="entry " style="--cat-color: #1d7c8c;" data-lat="45.4489982" data-lng="9.161051" data-category="canal" data-name="Naviglio Grande Aperitivo Strip">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🛶</span> Navigli</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">15 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Naviglio Grande Aperitivo Strip</h3>
+    <p class="blurb">Milan&#39;s former working-canal district, now the city&#39;s aperitivo heartland — canal-side bars, vintage shops, and an evening energy that&#39;s genuinely Milanese rather than performed for tourists.</p>
+    <p class="why"><strong>Why:</strong> Lonely Planet, Marriott Bonvoy Traveler, and local Milan guides all point at Navigli as the neighborhood for how Milanese people actually spend their evenings. Arrive by 6pm for golden hour on the canal. The last-Sunday-of-month antique market falls May 31 and June 28 — both outside the trip window, so don&#39;t build around it.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>Aperitivo €6–12 per drink; some bars include a small food buffet</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (~2.5 km, 10–12 min by taxi or 30 min walk)</dd></div>
+    </dl>
+    
+    <p class="urgent-notes">Arrive by 6pm for golden hour along the canal. SCHEDULING NOTE: Mercatone dell&#39;Antiquariato (last-Sunday-of-month antique market) falls May 31 (day before they arrive) and June 28 (after they leave) — they will miss it. Do not build into itinerary.</p>
+    <details class="bar-recs"><summary>Five bars on the strip — pick by mood</summary><ul><li><strong>Rita.</strong> The benchmark Navigli cocktail bar; opened 2002 when serious cocktail culture barely existed in Milan. Innovative drinks with fresh ingredients. On Naviglio Grande.</li><li><strong>Pinch Spirits and Kitchen.</strong> Prohibition-era aesthetic, outdoor canal seating in summer, strong program. Best for the full canal-side visual experience.</li><li><strong>Ugo.</strong> Cocktails plus a food menu serious enough to turn aperitivo into a full apericena dinner. Good if they want to skip finding a separate restaurant.</li><li><strong>Mag Café.</strong> Neighborhood feel, cozy, transitions from café to cocktail bar through the evening. Best for a quieter aperitivo before the strip gets loud.</li><li><strong>Apollo Club.</strong> Cocktail bar plus restaurant plus disco. Best if they want the evening to extend well past aperitivo into dinner and dancing.</li></ul></details>
+    
+  </article></section><section id="cat-bar" class="cat-section" style="--cat-color: #c14d2c;">
+    <h2 class="cat-heading"><span class="icon">🍸</span> Bars <span class="cat-count">1</span></h2><article id="bar-camparino-in-galleria" class="entry " style="--cat-color: #c14d2c;" data-lat="45.4649723" data-lng="9.1893589" data-category="bar" data-name="Camparino in Galleria">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍸</span> Bars</div>
+      
+      <div class="dist-chip dist-walk">Walkable</div>
+      <div class="drive-chip">22 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Camparino in Galleria</h3>
+    <p class="blurb">The original Campari bar, opened 1915 inside Galleria Vittorio Emanuele II — the literal birthplace of the aperitivo ritual, where it&#39;s still done correctly. Order a Campari Seltz in the cone bottle or a Negroni; stand at the Bar di Passo counter, never the seated tables.</p>
+    <p class="why"><strong>Why:</strong> This is not a tourist trap that happens to be old — it&#39;s the actual room where aperitivo culture was invented, and the Bar di Passo standing format keeps it that way. Two minutes from the Duomo, which makes the pairing automatic.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€15–20 (Negroni ~€19 each at the bar; seated tables cost more — order from the cashier first for bar pricing)</dd></div>
+      <div><dt>Distance</dt><dd>Walkable (~20 min from Mazzini Suites; 2 min from Duomo)</dd></div>
+    </dl>
+    
+    <p class="urgent-notes">Stand at the Bar di Passo counter, not seated inside. Order: Campari Seltz (the classic, served in the iconic cone bottle) or Negroni. Hours: Mon–Sat 8am–11pm, Sun 8am–10pm. Natural combo with Duomo — 2-min walk apart. While in the Galleria: walk the mosaic floor and spin a heel on the bull mosaic for luck.</p>
+    
+    <div class="actions"><a class="btn btn-link" href="https://www.camparino.com/" target="_blank" rel="noopener">Website ↗</a></div>
+  </article></section><section id="cat-restaurant" class="cat-section" style="--cat-color: #2d6a4f;">
+    <h2 class="cat-heading"><span class="icon">🍴</span> Restaurants <span class="cat-count">3</span></h2><article id="restaurant-seta-by-antonio-guida" class="entry " style="--cat-color: #2d6a4f;" data-lat="45.4694628" data-lng="9.1911721" data-category="restaurant" data-name="Seta by Antonio Guida">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      <div class="sub-chip">splurge_option_b</div>
+      <div class="dist-chip dist-walk">Walkable</div>
+      <div class="drive-chip">13 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Seta by Antonio Guida</h3>
+    <p class="blurb">Two Michelin stars, Puglian-inflected Mediterranean cuisine in the Mandarin Oriental&#39;s courtyard dining room — widely called Milan&#39;s most coveted dinner reservation.</p>
+    <p class="why"><strong>Why:</strong> World&#39;s 50 Best pedigree, but Guida&#39;s Puglian roots give the menu a warmth most starred rooms miss. Slightly more accessible than Bartolini, with a visible kitchen and a courtyard worth the booking on its own. Three rotating tasting menus — classics, seasonal, single-ingredient.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€180–220 tasting menu; wine pairing ~€80–120 additional (verify directly)</dd></div>
+      <div><dt>Distance</dt><dd>Walkable (~2 km, 25 min walk or 8 min taxi from Mazzini Suites)</dd></div>
+    </dl>
+    
+    <p class="urgent-notes">Book now. Three rotating tasting menus — classics, seasonal, single-ingredient. For wine lovers: ask the sommelier what&#39;s open by the glass at the start. Scout recommendation: ALSO EXCELLENT, slightly warmer feel than Bartolini.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.mandarinoriental.com/en/milan/la-scala/dine/seta" target="_blank" rel="noopener">Book →</a></div>
+  </article><article id="restaurant-enrico-bartolini-al-mudec" class="entry " style="--cat-color: #2d6a4f;" data-lat="45.4515875" data-lng="9.1616971" data-category="restaurant" data-name="Enrico Bartolini al Mudec">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      <div class="sub-chip">splurge_option_a</div>
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">13 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Enrico Bartolini al Mudec</h3>
+    <p class="blurb">Milan&#39;s only three-Michelin-star restaurant, on the third floor of the MUDEC museum in the design district — contemporary classicism that earns the stars without going cold about it.</p>
+    <p class="why"><strong>Why:</strong> The sole 3-star in Milan per the 2026 Michelin Guide Italia. Bartolini&#39;s cooking blends technical rigor with emotional warmth, which is the rarer of the two qualities at this level. Phone reservations Tuesday through Saturday, 5–6pm only — the booking window is itself a small commitment.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€240 food only; budget €300–380 all-in with wine pairing</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (Via Tortona 56, ~3 km)</dd></div>
+    </dl>
+    
+    <p class="urgent-notes">Book immediately. Closed Sun–Mon; June 3 (Wed), 4 (Thu), 5 (Fri) all valid. Dinner: 7:30pm–10pm. Phone reservations: Tue–Sat 5–6pm only. Scout recommendation: FIRST CHOICE for maximum prestige.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.thefork.com/restaurant/enrico-bartolini-al-mudec-r276943" target="_blank" rel="noopener">Book →</a><a class="btn btn-link" href="https://www.enricobartolini.net/en/i-ristoranti/mudec" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="restaurant-il-luogo-di-aimo-e-nadia" class="entry " style="--cat-color: #2d6a4f;" data-lat="45.4584177" data-lng="9.1311439" data-category="restaurant" data-name="Il Luogo di Aimo e Nadia">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🍴</span> Restaurants</div>
+      <div class="sub-chip">splurge_option_c</div>
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">20 min drive from lodging</div>
+      <div class="booking-chip booking-required">advance booking</div>
+    </header>
+    <h3 class="entry-name">Il Luogo di Aimo e Nadia</h3>
+    <p class="blurb">A Milanese institution since the 1960s — one Michelin star now, but still cooking Italian territory with more soul than almost anywhere else in the city. Order the legacy Heart Dishes specifically, not just the seasonal menu.</p>
+    <p class="why"><strong>Why:</strong> Sixty years of one philosophy: Italian terroir, no shortcuts. Chefs Alessandro Negrini and Fabio Pisani carry the founders&#39; vision; the signature hard-wheat spaghetti with spring onion, chilli, and Ligurian basil is why people keep going back. Katie Parla–adjacent in ethos: stories, not credentials. The right fallback if Bartolini and Seta are booked.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>~€130–160 tasting menu; more moderate than the other two</dd></div>
+      <div><dt>Distance</dt><dd>Short drive</dd></div>
+    </dl>
+    
+    <p class="urgent-notes">Best fallback if Bartolini and Seta are full. Order the legacy Heart Dishes specifically — not just the seasonal menu. Signature: hard wheat spaghetti with spring onion, chilli, and Ligurian basil.</p>
+    
+    <div class="actions"><a class="btn btn-book" href="https://www.aimonadia.com/en/reservations/" target="_blank" rel="noopener">Book →</a><a class="btn btn-link" href="https://www.aimonadia.com/en/" target="_blank" rel="noopener">Website ↗</a></div>
+  </article></section><section id="cat-shopping" class="cat-section" style="--cat-color: #b8860b;">
+    <h2 class="cat-heading"><span class="icon">🛍</span> Shopping <span class="cat-count">6</span></h2><article id="shopping-cavalli-e-nastri" class="entry " style="--cat-color: #b8860b;" data-lat="45.4693621" data-lng="9.188221" data-category="shopping" data-name="Cavalli e Nastri">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🛍</span> Shopping</div>
+      
+      <div class="dist-chip dist-walk">Walkable</div>
+      <div class="drive-chip">20 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Cavalli e Nastri</h3>
+    <p class="blurb">Milan&#39;s premier high-end vintage — Giorgio Armani to Tom Ford-era Gucci, 1950s through contemporary, meticulously curated and priced accordingly. The Brera shop is genuinely beautiful in its own right.</p>
+    <p class="why"><strong>Why:</strong> Italy Segreta cites it as one of the best vintage stores in the city. Worth browsing even without buying, though Angela may find pieces worth the investment.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€80–500+ per piece (designer vintage)</dd></div>
+      <div><dt>Distance</dt><dd>Walkable (Brera location, ~25 min)</dd></div>
+    </dl>
+    
+    <p class="urgent-notes">Worth browsing even without buying. Angela specifically may find pieces worth the investment.</p>
+    
+    
+  </article><article id="shopping-cos-corso-venezia-5" class="entry " style="--cat-color: #b8860b;" data-lat="45.4677762" data-lng="9.1976855" data-category="shopping" data-name="COS — Corso Venezia 5">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🛍</span> Shopping</div>
+      
+      <div class="dist-chip dist-walk">Walkable</div>
+      <div class="drive-chip">9 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">COS — Corso Venezia 5</h3>
+    <p class="blurb">Swedish minimalist brand with the most Italian sensibility outside Italy — clean cuts, quality fabric, no logo markup. Three floors.</p>
+    <p class="why"><strong>Why:</strong> The cleanest answer in Milan to &#39;looks good without screaming money,&#39; and genuinely affordable for the quality. Pairs naturally with a Brera afternoon.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€40–150 per item</dd></div>
+      <div><dt>Distance</dt><dd>Walkable (~20 min; natural combine with Brera afternoon)</dd></div>
+    </dl>
+    
+    
+    
+    <div class="actions"><a class="btn btn-link" href="https://www.cos.com/" target="_blank" rel="noopener">Website ↗</a></div>
+  </article><article id="shopping-urzi-brera" class="entry " style="--cat-color: #b8860b;" data-lat="45.4786284" data-lng="9.188206" data-category="shopping" data-name="Urzí Brera">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🛍</span> Shopping</div>
+      
+      <div class="dist-chip dist-walk">Walkable</div>
+      <div class="drive-chip">14 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Urzí Brera</h3>
+    <p class="blurb">A compact Brera shop packed with 1960s–70s silk camisoles, quality trousers, and understated wardrobe essentials — curated like a fashionable friend&#39;s closet rather than a store.</p>
+    <p class="why"><strong>Why:</strong> An Italy Segreta–caliber find: under-touristed, genuinely curated, timeless pieces that travel well. Mid-morning or mid-afternoon avoids the crowd, since the room is small.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€40–150 per piece</dd></div>
+      <div><dt>Distance</dt><dd>Walkable (Brera, ~25 min)</dd></div>
+    </dl>
+    
+    <p class="urgent-notes">Small shop — best mid-morning or mid-afternoon when not crowded.</p>
+    
+    
+  </article><article id="shopping-bivio-navigli" class="entry " style="--cat-color: #b8860b;" data-lat="45.4590775" data-lng="9.1808698" data-category="shopping" data-name="Bivio Navigli">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🛍</span> Shopping</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">11 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Bivio Navigli</h3>
+    <p class="blurb">Best resale boutique in Navigli — a constantly rotating selection from high street to Prada, weighted toward wearability over collectability.</p>
+    <p class="why"><strong>Why:</strong> Italy Segreta and the local Milan guides cite Bivio as the go-to for genuinely wearable designer pieces at honest prices. A Porta Venezia sister shop covers the other side of town. Sequence Bivio 5–7pm into Naviglio Grande aperitivo at 6–8pm — the natural arc.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€30–200 per piece</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (natural pair with Navigli aperitivo evening)</dd></div>
+    </dl>
+    
+    <p class="urgent-notes">Shops close ~7:30pm. Suggested sequence: Bivio 5–7pm → aperitivo on Naviglio Grande 6–8pm.</p>
+    
+    
+  </article><article id="shopping-corso-buenos-aires" class="entry " style="--cat-color: #b8860b;" data-lat="45.4801669" data-lng="9.2107655" data-category="shopping" data-name="Corso Buenos Aires">
+    
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🛍</span> Shopping</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">14 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Corso Buenos Aires</h3>
+    <p class="blurb">One of Europe&#39;s longest shopping streets — Benetton, Desigual, Zara, Adidas, mid-market chains — practical for filling luggage gaps rather than a curated Italian experience.</p>
+    <p class="why"><strong>Why:</strong> Useful for shoes, basics, and Italian chain staples (Benetton is genuinely Italian); not where character lives. Better paired with lunch in Porta Venezia, the more interesting restaurant neighborhood next door.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>€20–80 per item</dd></div>
+      <div><dt>Distance</dt><dd>Short drive (~3 km northeast)</dd></div>
+    </dl>
+    
+    <p class="urgent-notes">More high street than curated Italian — set expectations accordingly. Worth pairing with lunch in Porta Venezia (strong emerging restaurant neighborhood nearby).</p>
+    
+    
+  </article><article id="shopping-mercatone-dell-antiquariato-sul-naviglio-grande" class="entry skip" style="--cat-color: #b8860b;" data-lat="45.4489982" data-lng="9.161051" data-category="shopping" data-name="Mercatone dell&#39;Antiquariato sul Naviglio Grande">
+    <div class="skip-banner">⚠ Skip — falls outside trip dates (last Sunday of month: May 31 / June 28). Listed for context only.</div>
+    <header class="entry-head">
+      <div class="cat-chip"><span class="icon">🛍</span> Shopping</div>
+      
+      <div class="dist-chip dist-short">Short drive</div>
+      <div class="drive-chip">15 min drive from lodging</div>
+      <div class="booking-chip walk-in">walk-in</div>
+    </header>
+    <h3 class="entry-name">Mercatone dell&#39;Antiquariato sul Naviglio Grande</h3>
+    <p class="blurb">Italy&#39;s largest antique-and-vintage market — 400+ stalls along the Naviglio Grande, everything from 1960s leather bags at €30 to furniture and vinyl.</p>
+    <p class="why"><strong>Why:</strong> Every serious Milan travel writer eventually mentions it. The catch on this trip is calendar — the market runs the last Sunday of each month, which means May 31 (day before arrival) and June 28 (after departure), so it falls outside the window. Bivio and Cavalli e Nastri cover the same impulse from permanent shops.</p>
+    <dl class="meta-grid">
+      <div><dt>Price</dt><dd>Free entry; items €5–1000+</dd></div>
+      <div><dt>Distance</dt><dd>Short drive</dd></div>
+    </dl>
+    
+    <p class="urgent-notes">⚠️ SCHEDULING CONFLICT — DO NOT BUILD INTO ITINERARY. Runs last Sunday of each month. Last Sunday in May = May 31 (day before arrival). Next = June 28 (after they leave June 5). They will miss it entirely. Redirect to Bivio and Cavalli e Nastri as permanent-shop equivalents.</p>
+    
+    
+  </article></section>
+      <section class="itinerary">
+        <h2>Suggested 3-day flow</h2>
+        <div class="day"><div class="day-label">Day 1 — June 3 (Wed)</div><p>Arrival from Sestri Levante → Duomo (rooftop + interior, 2–3 hrs) → Camparino in Galleria for aperitivo → walk the Galleria → dinner in city center</p></div>
+        <div class="day"><div class="day-label">Day 2 — June 4 (Thu)</div><p>Morning: Last Supper (if booked) + Santa Maria delle Grazie neighborhood → Afternoon: Brera (Cavalli e Nastri, Urzí, COS nearby) → Evening: Navigli (Bivio 5–7pm, Rita or Pinch aperitivo 6–8pm, Ugo or local dinner)</p></div>
+        <div class="day"><div class="day-label">Day 3 — June 5 (Fri)</div><p>Splurge lunch or dinner (Bartolini or Seta) → flexible for remaining sights or shopping → depart</p></div>
+      </section>
+    </main>
+  </div>
+</div>
+<script>
+const CATEGORY_META = {"wine_tasting":{"label":"Wine tastings","icon":"🍷","color":"#8e1a3a"},"vermouth_tour":{"label":"Vermouth tours","icon":"🥃","color":"#a05a2c"},"aperitivo_bar":{"label":"Aperitivo bars","icon":"🍸","color":"#c14d2c"},"restaurant":{"label":"Restaurants","icon":"🍴","color":"#2d6a4f"},"golf":{"label":"Golf","icon":"⛳","color":"#3d7a3d"},"beach":{"label":"Beaches","icon":"🏖","color":"#0077b6"},"day_trip":{"label":"Day trips","icon":"🚆","color":"#5a4fcf"},"duomo":{"label":"Duomo","icon":"⛪","color":"#6b4423"},"last_supper":{"label":"Last Supper","icon":"🎨","color":"#7a2c8a"},"bar":{"label":"Bars","icon":"🍸","color":"#c14d2c"},"canal":{"label":"Navigli","icon":"🛶","color":"#1d7c8c"},"shopping":{"label":"Shopping","icon":"🛍","color":"#b8860b"}};
+
+// Build a custom-styled SVG pin as an HTMLElement for AdvancedMarkerElement.
+// AdvancedMarkerElement places the bottom-center of the content at the geo
+// position; the SVG path's pin tip sits ~2px above bottom-center, which lands
+// the tip on the location.
+function buildPinContent(emoji, color, large = false) {
+  const w = large ? 44 : 40;
+  const h = large ? 56 : 52;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 52" width="${w}" height="${h}">
+    <path d="M20 2 C10 2 2 10 2 20 c0 12 18 30 18 30 s18-18 18-30 c0-10-8-18-18-18z" fill="${color}" stroke="white" stroke-width="2"/>
+    <circle cx="20" cy="20" r="11" fill="white"/>
+    <text x="20" y="26" font-size="14" text-anchor="middle">${emoji}</text>
+  </svg>`;
+  const wrapper = document.createElement("div");
+  wrapper.style.cursor = "pointer";
+  wrapper.innerHTML = svg;
+  return wrapper;
+}
+
+async function initMap() {
+  // Load core map + marker libraries dynamically — required pattern when
+  // loading=async is set on the script tag.
+  const [{ Map: GMap, InfoWindow }, { AdvancedMarkerElement }] = await Promise.all([
+    google.maps.importLibrary("maps"),
+    google.maps.importLibrary("marker"),
+  ]);
+
+  const map = new GMap(document.getElementById("map"), {
+    center: { lat: 45.4613519, lng: 9.188118099999999 },
+    zoom: 14,
+    // mapId is required for AdvancedMarkerElement. DEMO_MAP_ID is Google's
+    // public default for development use; swap for a Cloud-configured Map ID
+    // if custom styling is needed later.
+    mapId: "DEMO_MAP_ID",
+    mapTypeControl: true,
+    streetViewControl: false,
+    fullscreenControl: true,
+  });
+
+  new AdvancedMarkerElement({
+    map,
+    position: { lat: 45.4613519, lng: 9.188118099999999 },
+    title: "Mazzini Suites, Piazza Giuseppe Missori 2, 20123 Milano",
+    content: buildPinContent("🏠", "#1c1917", true),
+    zIndex: 1000,
+  });
+
+  const bounds = new google.maps.LatLngBounds();
+  bounds.extend({ lat: 45.4613519, lng: 9.188118099999999 });
+
+  const infoWindow = new InfoWindow();
+
+  // Group entries by lat/lng so co-located cards (Cantina Contratto cross-listing)
+  // share a single marker with both cards in the info window.
+  const byCoord = new Map();
+  document.querySelectorAll(".entry").forEach((el) => {
+    const lat = parseFloat(el.dataset.lat);
+    const lng = parseFloat(el.dataset.lng);
+    if (!lat || !lng) return;
+    const key = lat.toFixed(5) + "," + lng.toFixed(5);
+    if (!byCoord.has(key)) byCoord.set(key, []);
+    byCoord.get(key).push(el);
+  });
+
+  byCoord.forEach((entries) => {
+    const first = entries[0];
+    const lat = parseFloat(first.dataset.lat);
+    const lng = parseFloat(first.dataset.lng);
+    const cat = first.dataset.category;
+    const meta = CATEGORY_META[cat];
+
+    const marker = new AdvancedMarkerElement({
+      map,
+      position: { lat, lng },
+      title: first.dataset.name,
+      content: buildPinContent(meta.icon, meta.color),
+      gmpClickable: true,
+    });
+    bounds.extend({ lat, lng });
+
+    marker.addEventListener("gmp-click", () => {
+      const cards = entries.map((el) => {
+        const name = el.dataset.name;
+        const c = el.dataset.category;
+        const m = CATEGORY_META[c];
+        const blurb = el.querySelector(".blurb")?.textContent ?? "";
+        const distChip = el.querySelector(".dist-chip")?.textContent ?? "";
+        const drive = el.querySelector(".drive-chip")?.textContent ?? "";
+        const id = el.id;
+        return `<div style="margin-bottom:10px">
+          <div class="iw-name">${name}</div>
+          <div class="iw-cat">${m.icon} ${m.label} · ${distChip}${drive ? " · " + drive : ""}</div>
+          <div class="iw-blurb">${blurb}</div>
+          <a class="iw-link" href="#${id}">Read full entry ↓</a>
+        </div>`;
+      }).join("");
+      infoWindow.setContent('<div>' + cards + '</div>');
+      infoWindow.open({ map, anchor: marker });
+    });
+  });
+
+  if (!bounds.isEmpty()) map.fitBounds(bounds, 60);
+}
+window.initMap = initMap;
+</script>
+<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBF8yw8XDGj4rtg1EMxkbEfN-Jp4ZJX8c0&callback=initMap&loading=async&v=weekly"></script>
+</body>
+</html>
